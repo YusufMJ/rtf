@@ -1,6 +1,8 @@
 header{
-    background-color: lightblue;
+    background-color: rgb(91, 160, 183);
     padding: 20px;
+    display: flex;
+    justify-content: space-between;
 }
 
 main{

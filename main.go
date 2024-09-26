@@ -11,6 +11,8 @@ import (
 )
 
 func main() {
+	http.HandleFunc("/getposts", handlers.GetPostsHandler)
+	http.HandleFunc("/createpost", handlers.CreatePostHandler)
 	http.HandleFunc("/", mainHandler)
 	http.HandleFunc("/login", handlers.LoginHandler)
 	http.HandleFunc("/register", handlers.RegisterHandler)
@@ -30,7 +32,7 @@ func mainHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	
-	tmpl, err := template.ParseFiles("index.html")
+	tmpl, err := template.ParseFiles("index-post.html")
 	if err != nil {
 		//give internal server error
 		log.Fatal(err)

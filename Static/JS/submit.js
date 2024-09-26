@@ -30,7 +30,7 @@ function loginSubmit(event){
       method: 'POST',
       body: formData,
     })
-      .then(response => response.text()) // Assuming the response is JSON
+      .then(response => response.json()) // Assuming the response is JSON
       .then(data => {
         // Handle the response data
        alert(data);
@@ -38,4 +38,25 @@ function loginSubmit(event){
       .catch(error => {
         console.error('Error:', error);
       });
+}
+
+function postSubmit(event){
+  event.preventDefault(); 
+  // Capture the form data
+  const form = document.getElementById('post-form');
+  const formData = new FormData(form);
+
+  // Send the form data using fetch
+  fetch('/createpost', {
+    method: 'POST',
+    body: formData,
+  })
+    .then(response => response.json()) // Assuming the response is JSON
+    .then(data => {
+      // Handle the response data
+     alert(data);
+    })
+    .catch(error => {
+      console.error('Error:', error);
+    });
 }
