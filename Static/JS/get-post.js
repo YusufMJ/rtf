@@ -19,41 +19,9 @@ async function fetchPosts() {
             throw new Error('Failed to fetch posts');
         }
         const posts = await response.json();
-        console.log(posts)
-        displayPosts(posts); 
+        return posts
     } catch (error) {
         console.error('Error:', error);
     }
 }
 
-function displayPosts(posts) {
-    const mainElement = document.querySelector('main'); 
-
-    mainElement.innerHTML = '';
-
-    // Check if posts are null or empty
-    if (!posts || posts.length === 0) {
-        const noPostsElement = document.createElement('p');
-        noPostsElement.textContent = 'No posts available.';
-        mainElement.appendChild(noPostsElement);
-        return; 
-    }
-    
-    posts.forEach(post => {
-        const postElement = document.createElement('div'); 
-        postElement.classList.add('post');
-
-        const titleElement = document.createElement('h2');
-        titleElement.textContent = post.post_title;
-
-        const contentElement = document.createElement('p');
-        contentElement.textContent = post.post_content;
-
-        postElement.appendChild(titleElement);
-        postElement.appendChild(contentElement);
-
-        mainElement.appendChild(postElement);
-    });
-}
-
-document.addEventListener('DOMContentLoaded', fetchPosts);

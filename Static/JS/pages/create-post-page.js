@@ -1,10 +1,10 @@
 function createPost(){
-    const mainElement = document.querySelector('main'); 
+    const mainElement = document.querySelector('.page-content'); 
 
     mainElement.innerHTML = '';
     
     mainElement.innerHTML = `
-        <div class="auth-container">
+        <div class="create-container">
             <div class="card">.</div>
             <div class="form">
                 <h1>Create a Post</h1> 

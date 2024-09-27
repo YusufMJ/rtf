@@ -7,6 +7,7 @@ header{
 
 main{
     background-color: lightgreen;
+    display: flex;
 }
 
 footer{
@@ -20,11 +21,35 @@ header a {
 }
 
 
-.auth-container{
+.auth-container, .create-container{
     width: 500px;
     margin: 0 auto;
     padding: 20px;
     border: 1px solid #ccc;
     border-radius: 5px;
     background-color: #f9f9f9;
+    align-self: center;
+}
+
+.page-content{
+    border: 2px solid black;
+    width: 100%;
+    display: flex;
+}
+
+.posts-container{
+    width: 100%;
+}
+
+.post{
+    border: 5px solid blue;
+    max-width: 500px;
+    text-align: center;
+    margin: 0 auto;
+}
+
+.chat{
+    width: 40%;          
+    max-width: 150px;     
+    border: 2px solid white;
 }
