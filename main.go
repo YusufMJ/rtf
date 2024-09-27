@@ -11,13 +11,13 @@ import (
 )
 
 func main() {
-	http.HandleFunc("/getposts", handlers.GetPostsHandler)
-	http.HandleFunc("/createpost", handlers.CreatePostHandler)
 	http.HandleFunc("/", mainHandler)
 	http.HandleFunc("/login", handlers.LoginHandler)
 	http.HandleFunc("/register", handlers.RegisterHandler)
+	http.HandleFunc("/getposts", handlers.GetPostsHandler)
+	http.HandleFunc("/createpost", handlers.CreatePostHandler)
 	http.Handle("/Static/", http.StripPrefix("/Static/", http.FileServer(http.Dir("Static"))))
-	fmt.Print("listening on: http://localhost:2004")
+	fmt.Println("listening on: http://localhost:2004")
 	err := http.ListenAndServe(":2004", nil)
 	log.Fatal(err)
 }
@@ -31,8 +31,8 @@ func mainHandler(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
-	
-	tmpl, err := template.ParseFiles("index-post.html")
+
+	tmpl, err := template.ParseFiles("index.html")
 	if err != nil {
 		//give internal server error
 		log.Fatal(err)

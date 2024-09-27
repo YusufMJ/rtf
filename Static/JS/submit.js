@@ -12,7 +12,13 @@ function registerSubmit(event){
       .then(response => response.json()) // Assuming the response is JSON
       .then(data => {
         // Handle the response data
-       alert(data);
+        if (!data.success){
+          document.getElementById("error_field").innerText = data.error_message
+          return
+        }
+        document.getElementById("error_field").innerText = ""
+        alert("registred!")
+        console.log(data);
       })
       .catch(error => {
         console.error('Error:', error);
@@ -54,7 +60,12 @@ function postSubmit(event){
     .then(response => response.json()) // Assuming the response is JSON
     .then(data => {
       // Handle the response data
-     alert(data);
+      if (!data.success){
+        document.getElementById("error_field_cp").innerText = data.error_message
+        return
+      }
+      document.getElementById("error_field_cp").innerText = ""
+      alert("post created!")
     })
     .catch(error => {
       console.error('Error:', error);

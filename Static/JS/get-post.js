@@ -19,6 +19,7 @@ async function fetchPosts() {
             throw new Error('Failed to fetch posts');
         }
         const posts = await response.json();
+        console.log(posts)
         displayPosts(posts); 
     } catch (error) {
         console.error('Error:', error);
@@ -30,6 +31,14 @@ function displayPosts(posts) {
 
     mainElement.innerHTML = '';
 
+    // Check if posts are null or empty
+    if (!posts || posts.length === 0) {
+        const noPostsElement = document.createElement('p');
+        noPostsElement.textContent = 'No posts available.';
+        mainElement.appendChild(noPostsElement);
+        return; 
+    }
+    
     posts.forEach(post => {
         const postElement = document.createElement('div'); 
         postElement.classList.add('post');
