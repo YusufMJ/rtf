@@ -10,6 +10,9 @@ const loadPage = async (url) => {
         case '/logout':
             logout(); 
             break;
+        case '/signin':
+            login();
+            break;
         default:
             response = '<h1>404 Not Found</h1>';
     }
