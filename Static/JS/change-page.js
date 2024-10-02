@@ -20,6 +20,9 @@ const loadPage = async (url) => {
         case '/signin':
             login();
             break;
+        case '/signin':
+            login();
+            break;
         default:
             document.body.innerHTML = '<h1>404 Not Found</h1>';
     }
