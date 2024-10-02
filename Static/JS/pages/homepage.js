@@ -1,8 +1,10 @@
+let allposts = []
+
 async function homepage() {
     try {
-        posts = await fetchPosts(); 
-        console.log(posts);
-        displayPosts(posts);
+        allposts = await fetchPosts(); 
+        console.log(allposts);
+        displayPosts(allposts);
     } catch (error) {
         console.error('Error fetching posts:', error);
     }
@@ -34,12 +36,28 @@ function displayPosts(posts) {
         const contentElement = document.createElement('p');
         contentElement.textContent = post.post_content;
 
+        const viewElement = document.createElement('a');
+        viewElement.textContent = "view more";
+        viewElement.href="/post/"+post.id;
+        viewElement.setAttribute("data-link", "");
+
         postElement.appendChild(titleElement);
         postElement.appendChild(contentElement);
+        postElement.appendChild(viewElement);
 
         PostsContainer.appendChild(postElement);
     });
 
-    mainElement.appendChild(PostsContainer)
+  
+    
+
+    mainElement.appendChild(PostsContainer)  
+    document.querySelectorAll('a[data-link]').forEach(link => {
+        console.log("1")
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            navigateTo(link.getAttribute('href'));
+        });
+    });
 }
 

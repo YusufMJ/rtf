@@ -27,10 +27,7 @@ func mainHandler(w http.ResponseWriter, r *http.Request) {
 	//parse the html
 	//execute it
 
-	if r.URL.Path != "/" {
-		http.NotFound(w, r)
-		return
-	}
+	
 
 	tmpl, err := template.ParseFiles("index.html")
 	if err != nil {
