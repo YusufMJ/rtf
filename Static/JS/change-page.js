@@ -17,10 +17,7 @@ const loadPage = async (url) => {
             const postId = url.split('/').pop(); 
             viewContent(postId)
             break;
-        case '/signin':
-            login();
-            break;
-        case `/signup`:
+        case url === `/signup`:
             register();
             break
         default:
