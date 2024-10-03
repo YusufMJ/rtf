@@ -52,6 +52,11 @@ function displayPosts(posts) {
     
 
     mainElement.appendChild(PostsContainer)  
+    UpdateClickListeners();
+   
+}
+
+function UpdateClickListeners(){
     document.querySelectorAll('a[data-link]').forEach(link => {
         console.log("1")
         link.addEventListener('click', (e) => {
@@ -60,4 +65,3 @@ function displayPosts(posts) {
         });
     });
 }
-

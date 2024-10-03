@@ -4,10 +4,11 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"strings"
+
 	"rtf/database"
 	"rtf/response"
 	"rtf/validation"
-	"strings"
 )
 
 func LoginHandler(w http.ResponseWriter, r *http.Request) {
@@ -15,7 +16,13 @@ func LoginHandler(w http.ResponseWriter, r *http.Request) {
 	password := r.FormValue("password")
 	IsRegistered := database.IsRegistered(nickname, password)
 
-	fmt.Fprint(w, "you are registered:", IsRegistered)
+	respo := response.Login{
+		Success:      true,
+		IsLoggedIn:   IsRegistered,
+		ErrorMessage: "",
+	}
+
+	sendJSONResponse(w, respo, http.StatusOK)
 }
 
 func RegisterHandler(w http.ResponseWriter, r *http.Request) {

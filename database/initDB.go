@@ -67,20 +67,19 @@ func createPostTable() {
 func InsertUser(nickname, firstname, lastname, email, age, gender, password string) {
 	insertUserSQL := `INSERT INTO users(nick, first_name, last_name, email, age, gender, password) VALUES (?, ?, ?, ?, ?, ?, ?)`
 	statement, err := DB.Prepare(insertUserSQL)
-
 	if err != nil {
-		log.Fatalln(err.Error())
+		fmt.Println(err.Error())
 	}
 	_, err = statement.Exec(nickname, firstname, lastname, email, age, gender, password)
 	if err != nil {
-		log.Fatalln(err.Error())
+		fmt.Println(err.Error())
 	}
 }
 
 func IsRegistered(nameOrEmail, password string) bool {
-	rows, err := DB.Query("SELECT id, nick, password FROM users WHERE (nick = ? OR email = ?) AND password = ?", nameOrEmail, password)
+	rows, err := DB.Query("SELECT id, nick, password FROM users WHERE (nick = ? OR email = ?) AND password = ?", nameOrEmail, nameOrEmail, password)
 	if err != nil {
-		log.Fatal(err)
+		fmt.Println(err.Error())
 	}
 	defer rows.Close()
 
@@ -90,7 +89,7 @@ func IsRegistered(nameOrEmail, password string) bool {
 func GetAllNicks() []string {
 	rows, err := DB.Query("SELECT id, nick FROM users")
 	if err != nil {
-		log.Fatal(err)
+		fmt.Println(err.Error())
 	}
 	defer rows.Close()
 
@@ -108,11 +107,11 @@ func InsertPost(post_title, post_content string) {
 	insertPostSQL := `INSERT INTO posts(post_title, post_content) VALUES (?, ?)`
 	statement, err := DB.Prepare(insertPostSQL)
 	if err != nil {
-		log.Fatalln(err.Error())
+		fmt.Println(err.Error())
 	}
 	_, err = statement.Exec(post_title, post_content)
 	if err != nil {
-		log.Fatalln(err.Error())
+		fmt.Println(err.Error())
 	}
 }
 
@@ -138,7 +137,7 @@ func GetPosts() ([]Post, error) {
 func UniqueNickname(name string) bool {
 	rows, err := DB.Query("SELECT id FROM users WHERE nick = ?", name)
 	if err != nil {
-		log.Fatal(err)
+		fmt.Println(err.Error())
 	}
 	defer rows.Close()
 
@@ -148,7 +147,7 @@ func UniqueNickname(name string) bool {
 func UniqueEmail(email string) bool {
 	rows, err := DB.Query("SELECT id FROM users WHERE email = ?", email)
 	if err != nil {
-		log.Fatal(err)
+		fmt.Println(err.Error())
 	}
 	defer rows.Close()
 

@@ -1,6 +1,7 @@
 body{
     color: white;
     background-color: #14062d;
+    overflow: hidden;
 }
 
 header{
@@ -36,15 +37,6 @@ header a {
 }
 
 
-.auth-container, .create-container{
-    width: 500px;
-    margin: 0 auto;
-    padding: 20px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    background-color: #f9f9f9;
-    align-self: center;
-}
 
 .page-content{
     border: 2px solid black;
@@ -54,7 +46,7 @@ header a {
 
 .posts-container{
     width: 100%;
-    max-height: 80vh;
+    max-height: calc(100vh - 96px);
     overflow: scroll;
 }
 
@@ -69,7 +61,7 @@ header a {
     width: 40%;          
     max-width: 150px;     
     border: 2px solid white;
-    max-height: 80vh;
+    max-height: calc(100vh - 96px);
     overflow: scroll;
 }
 
@@ -77,3 +69,14 @@ header a {
 .content-area h1{
     color: black;
 }
+
+.middle{
+    align-self: center;
+    margin: 0 auto;
+    background-color: white;
+}
+
+.secondary-color{
+    color: black;
+}
+
