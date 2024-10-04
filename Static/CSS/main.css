@@ -1,18 +1,31 @@
-body{
-    color: white;
-    background-color: #14062d;
+:root {
+    --text-color: white;
+    --background-color: #14062d;
+    --header-background-color: black;
+    --signup-text-color: black;
+    --border-color: black;
+    --post-border-color: red;
+    --chat-border-color: white;
+    --content-area-header-color: black;
+    --middle-background-color: white;
+    --secondary-text-color: black;
+}
+
+body {
+    color: var(--text-color);
+    background-color: var(--background-color);
     overflow: hidden;
 }
 
-header{
-    /* background-color: black; */
+header {
+    /* background-color: var(--header-background-color); */
     padding: 20px;
     display: flex;
     justify-content: space-between;
 }
 
 .signup-txt {
-    color: black;
+    color: var(--signup-text-color);
 }
 
 .form {
@@ -21,62 +34,71 @@ header{
     justify-content: center;
 }
 
-main{
-    /* background-color: black; */
+main {
+    /* background-color: var(--header-background-color); */
     display: flex;
 }
 
-footer{
-    /* background-color: black; */
+footer {
+    /* background-color: var(--header-background-color); */
     padding: 20px;
 }
 
 header a {
-    color: white;
+    color: var(--text-color);
     text-decoration: none;
 }
 
-
-
-.page-content{
-    border: 2px solid black;
+.page-content {
+    border: 2px solid var(--border-color);
     width: 100%;
     display: flex;
 }
 
-.posts-container{
+.posts-container {
     width: 100%;
     max-height: calc(100vh - 96px);
     overflow: scroll;
 }
 
-.post{
-    border: 5px solid red;
+.post {
+    border: 5px solid var(--post-border-color);
     max-width: 500px;
     text-align: center;
     margin: 0 auto;
 }
 
-.chat{
-    width: 40%;          
-    max-width: 150px;     
-    border: 2px solid white;
+.chat {
+    width: 40%;
+    max-width: 150px;
+    border: 2px solid var(--chat-border-color);
     max-height: calc(100vh - 96px);
     overflow: scroll;
 }
 
 
-.content-area h1{
-    color: black;
-}
-
-.middle{
+.middle {
     align-self: center;
     margin: 0 auto;
-    background-color: white;
+    background-color: var(--middle-background-color);
 }
 
-.secondary-color{
-    color: black;
+.secondary-color {
+    color: var(--secondary-text-color);
 }
 
+.comment-form-section form {
+    display: flex;
+}
+
+.mg-center{
+    margin: 0 auto;
+}
+
+.d-flex{
+    display: flex;
+}
+
+.text-center{
+    text-align: center;
+}

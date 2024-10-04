@@ -56,12 +56,16 @@ function displayPosts(posts) {
    
 }
 
-function UpdateClickListeners(){
+function UpdateClickListeners() {
     document.querySelectorAll('a[data-link]').forEach(link => {
-        console.log("1")
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            navigateTo(link.getAttribute('href'));
-        });
+        link.removeEventListener('click', handleLinkClick);
     });
+    document.querySelectorAll('a[data-link]').forEach(link => {
+        link.addEventListener('click', handleLinkClick);
+    });
+}
+
+function handleLinkClick(e) {
+    e.preventDefault();
+    navigateTo(this.getAttribute('href'));
 }
