@@ -15,7 +15,19 @@ function login() {
                         <div class="group-input">
                             <input name="password" type="password" value="marwa">
                         </div>
-                        <button type="submit" id="btn">Login</button>
+                        <button type="submit" id="btn" class="button">
+  <div class="neon">
+    <div class="gradient">
+    </div>
+  </div>
+  <div class="border">
+    <div class="gradient"></div>
+  </div>
+  <div class="content">
+    Login
+  </div>
+</button>
+                        
                         <div class="group-input secondary-color"> 
                         Don't have an account? <a href="/signup" data-link>signup</a>
                         </div>
