@@ -26,9 +26,6 @@ func mainHandler(w http.ResponseWriter, r *http.Request) {
 	//locate the html file
 	//parse the html
 	//execute it
-
-	
-
 	tmpl, err := template.ParseFiles("index.html")
 	if err != nil {
 		//give internal server error

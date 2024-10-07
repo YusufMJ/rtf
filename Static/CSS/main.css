@@ -17,8 +17,9 @@ body {
     overflow: hidden;
 }
 
+
+
 header {
-    /* background-color: var(--header-background-color); */
     padding: 20px;
     display: flex;
     justify-content: space-between;
@@ -34,13 +35,12 @@ header {
     justify-content: center;
 }
 
+
 main {
-    /* background-color: var(--header-background-color); */
     display: flex;
 }
 
 footer {
-    /* background-color: var(--header-background-color); */
     padding: 20px;
 }
 
@@ -49,10 +49,49 @@ header a {
     text-decoration: none;
 }
 
+
+/* section to have an underline on hover for the nav elements */
+header a.links {
+    position: relative;
+}
+
+header a.links::before {
+    position: absolute;
+    content: "";
+    height: 2px;
+    background: white;
+    width: 100%;
+    bottom: -10px; 
+    left: 0;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.6s ease; 
+}
+
+header a.links:hover::before {
+    transform: scaleX(1); 
+}
+
 .page-content {
     border: 2px solid var(--border-color);
     width: 100%;
     display: flex;
+    animation: gradientAnimation 10s ease infinite;
+    background: linear-gradient(45deg, #14062d, #3d1386);
+    background-size: 300% 300%;
+}
+
+
+@keyframes gradientAnimation {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
 }
 
 .posts-container {
