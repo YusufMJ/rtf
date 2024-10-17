@@ -1,41 +1,38 @@
 function login() {
-    const mainElement = document.querySelector('.page-content'); 
+    const mainElement = document.querySelector('.page-content');
 
     mainElement.innerHTML = '';
     
-    mainElement.innerHTML = ` 
-            <div class="form middle">
-                <div class="content-area">
-                    <h1>Login</h1> 
-                    <form onsubmit="loginSubmit(event)" id="login-form">
-                        <div class="group-input">
-                            <input name="nick-name" type="text" value="malkhuza">
-                            
+    mainElement.innerHTML = `
+        <div class="form middle">
+            <div class="content-area">
+                <h1>Login</h1> 
+                <form onsubmit="loginSubmit(event)" id="login-form" class="form-styling">
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="username">Username</label>
+                            <input id="username" name="nick-name" type="text" placeholder="Enter your username" autocomplete="username">
                         </div>
-                        <div class="group-input">
-                            <input name="password" type="password" value="marwa">
+                        <div class="input-group">
+                            <label for="password">Password</label>
+                            <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password">
                         </div>
-                        <button type="submit" id="btn" class="button">
-  <div class="neon">
-    <div class="gradient">
-    </div>
-  </div>
-  <div class="border">
-    <div class="gradient"></div>
-  </div>
-  <div class="content">
-    Login
-  </div>
-</button>
-                        
-                        <div class="group-input secondary-color"> 
-                        Don't have an account? <a href="/signup" data-link>signup</a>
-                        </div>
-                    </form>
-                </div>
+                    </div>
+                    <div class="secondary-color" id="error_field"></div>
+                    <button type="submit" class="button">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        Login
+                    </button>
+                    <div class="group-input secondary-color"> 
+                        Don't have an account? <a href="/signup" data-link>Sign Up</a>
+                    </div>
+                </form>
             </div>
-        `;
-        
-        UpdateClickListeners();
+        </div>
+    `;
+    
+    UpdateClickListeners();
 }
-

@@ -30,6 +30,12 @@ function displayPosts(posts) {
         const postElement = document.createElement('div'); 
         postElement.classList.add('post');
 
+        // Add spans for animation
+        for (let i = 0; i < 4; i++) {
+            const span = document.createElement('span');
+            postElement.appendChild(span);
+        }
+
         const titleElement = document.createElement('h2');
         titleElement.textContent = post.post_title;
 
