@@ -1,4 +1,3 @@
-
 async function viewContent(postId) {
     
     let targetPost = allposts[postId - 1];
@@ -24,6 +23,30 @@ async function viewContent(postId) {
     // Create post section
     const postSection = document.createElement('div');
     postSection.className = 'post-section';
+
+
+        const infoContainer = document.createElement('div');
+        infoContainer.className = 'info-container'; 
+    
+        const createdBy = document.createElement('span');
+        createdBy.textContent = 'Created by: X';
+        
+        const createdAt = document.createElement('span');
+        createdAt.textContent = 'Created At: 1970/1/1';
+        
+        const categories = document.createElement('span');
+        categories.textContent = 'Categories: sport';
+    
+        // Append elements to the info container
+        infoContainer.appendChild(createdBy);
+        infoContainer.appendChild(createdAt);
+        infoContainer.appendChild(categories);
+    
+        postSection.appendChild(infoContainer);
+
+
+
+
     const postTitle = document.createElement('h1');
     postTitle.classList.add('text-center');
     postTitle.textContent = targetPost.post_title;
@@ -31,9 +54,8 @@ async function viewContent(postId) {
     postContent.textContent = targetPost.post_content;
     postSection.appendChild(postTitle);
     postSection.appendChild(postContent);
-    contentArea.appendChild(postSection);
-
-    // Create comment form section
+    
+    // {{ edit_1 }}: Move comment form section inside post section
     const commentFormSection = document.createElement('div');
     commentFormSection.className = 'comment-form-section';
     
@@ -44,15 +66,46 @@ async function viewContent(postId) {
     const form = document.createElement('form');
     form.action = 'post';
 
+    // {{ edit_1 }}: Updated textarea structure
+    const inputRow = document.createElement('div');
+    inputRow.className = 'input-row';
+
+    const inputGroup = document.createElement('div');
+    inputGroup.className = 'input-group';
+
+    const label = document.createElement('label');
+    label.setAttribute('for', 'post-content');
+    label.textContent = 'Content';
+
     const textarea = document.createElement('textarea');
-    form.appendChild(textarea);
+    textarea.id = 'post-content';
+    textarea.name = 'post-content';
+    textarea.placeholder = 'Enter your post content';
+    textarea.rows = 4;
+
+    inputGroup.appendChild(label);
+    inputGroup.appendChild(textarea);
+    inputRow.appendChild(inputGroup);
+    form.appendChild(inputRow);
+    // {{ edit_1 }}: End of changes
 
     const submitButton = document.createElement('button');
-    submitButton.textContent = 'Add';
+    submitButton.type = 'submit'; // Set the type to submit
+    submitButton.className = 'button'; // Add the class for styling
+    submitButton.innerHTML = `
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        Add
+    `;
     form.appendChild(submitButton);
 
     commentFormSection.appendChild(form);
-    contentArea.appendChild(commentFormSection);
+    postSection.appendChild(commentFormSection); // Append to postSection instead of contentArea
+    // {{ edit_1 }}: End of changes
+
+    contentArea.appendChild(postSection);
 
     // Create comments section
     const commentsSection = document.createElement('div');

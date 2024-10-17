@@ -18,6 +18,9 @@
 body {
     color: var(--text-color);
     background-color: var(--background-color);
+        animation: gradientAnimation 10s ease infinite;
+    background: linear-gradient(45deg, #14062d, #3d1386);
+    background-size: 300% 300%;
     overflow: hidden;
 }
 
@@ -82,9 +85,6 @@ header a.links:hover::before {
     border: 2px solid var(--border-color);
     width: 100%;
     display: flex;
-    animation: gradientAnimation 10s ease infinite;
-    background: linear-gradient(45deg, #14062d, #3d1386);
-    background-size: 300% 300%;
 }
 
 
@@ -160,6 +160,7 @@ header a.links:hover::before {
 
 .comment-form-section form {
     display: flex;
+    flex-direction: column;
 }
 
 .mg-center{
@@ -176,7 +177,7 @@ header a.links:hover::before {
 
 .form.middle {
     max-width: 600px;
-    padding: 30px;
+    padding: 0px 30px 16px 30px;
     background-color: rgba(255, 255, 255, 0.1);
     border-radius: 12px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -184,7 +185,7 @@ header a.links:hover::before {
 
 .content-area h1 {
     color: var(--text-color);
-    margin-bottom: 30px;
+    margin: 16px 0px;
     font-size: 24px;
 }
 
@@ -255,12 +256,12 @@ fieldset.group-input input {
     text-transform: uppercase;
     overflow: hidden;
     transition: 0.5s;
-    /* letter-spacing: 4px; */
     border: none;
     background: transparent;
     width: 100%;
     max-width: 268px;
     background-color: black;
+    align-self: center;
 }
 
 .button:hover {
@@ -367,14 +368,14 @@ fieldset.group-input input {
     width: 48%; 
 }
 
-#post-form .input-group {
+#post-form .input-group, .comment-form-section .input-group {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     width: 100%; 
 }
 
-.form-styling label {
+.form-styling label, .comment-form-section label {
     align-self: flex-start;
     margin-bottom: 5px;
     font-size: 14px;
@@ -419,7 +420,7 @@ fieldset.group-input input {
 
 .form-styling input:not([type="radio"]),
 #post-form input:not([type="radio"]),
-#post-form textarea {
+#post-form textarea, .comment-form-section textarea {
     width: 100%;
     padding: 8px 0;
     background: transparent;
@@ -431,14 +432,14 @@ fieldset.group-input input {
     transition: border-color 0.3s;
 }
 
-#post-form textarea {
+#post-form textarea, .comment-form-section textarea {
     resize: vertical;
     min-height: 100px;
 }
 
 #post-form textarea:focus,
 .form-styling input:focus,
-#post-form input:focus {
+#post-form input:focus, .comment-form-section  textarea:focus {
     border-color: #FF69B4;
 }
 
@@ -515,20 +516,59 @@ fieldset.group-input input {
     text-align: left; 
 }
 
-/* Hide scrollbar for Chrome, Safari, and Opera */
 body::-webkit-scrollbar {
-    width: 0; /* Hide scrollbar width */
-    height: 0; /* Hide scrollbar height */
+    width: 0; 
+    height: 0; 
 }
 
-/* Hide scrollbar for IE, Edge, and Firefox */
 body {
-    -ms-overflow-style: none; /* IE and Edge */
-    scrollbar-width: thin; /* Firefox */
-    overflow-y: scroll; /* Allow vertical scrolling */
+    -ms-overflow-style: none; 
+    scrollbar-width: thin;
+    overflow-y: scroll; 
 }
 
-/* Ensure the body is still scrollable */
-body {
-    overflow-y: scroll; /* Allow vertical scrolling */
+
+/* Post Form */
+.post-section {
+    background-color: rgba(255, 255, 255, 0.1); /* Light background for form */
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
+
+
+.comment-form-section h2 {
+    color: var(--text-color);
+    margin-bottom: 15px;
+}
+
+/* Post Comments */
+.comments-section {
+    background-color: rgba(255, 255, 255, 0.1); /* Light background for comments */
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+.comment {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 10px;
+    background-color: rgba(255, 255, 255, 0.2); /* Slightly transparent background */
+    transition: background-color 0.3s; /* Transition for hover effect */
+}
+
+.comment:hover {
+    background-color: rgba(255, 255, 255, 0.3); /* Change background on hover */
+    box-shadow: 0 0 5px #FF69B4; /* Neon glow effect on hover */
+}
+
+.info-container {
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: space-between;
+    gap: 10px;
+}
+

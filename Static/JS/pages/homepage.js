@@ -59,6 +59,7 @@ function displayPosts(posts) {
 
     mainElement.appendChild(PostsContainer)  
     UpdateClickListeners();
+    updateHoverEffect();
    
 }
 

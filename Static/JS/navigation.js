@@ -1,10 +1,14 @@
 
 // this will prevent the refresh and will call the function to change the content of the page
-UpdateClickListeners();
+document.addEventListener('DOMContentLoaded', () => {
+    UpdateClickListeners();
+    updateHoverEffect();
+});
 
 const navigateTo = (url) => {
     history.pushState(null, '', url);
     loadPage(url);
+    updateHoverEffect();
 };
 
 

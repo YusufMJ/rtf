@@ -53,7 +53,6 @@ const hoverColors = [
   "#0000ff"
 ];
 
-let isHovering = false;
 
 circles.forEach(function (circle, index) {
   circle.x = 0;
@@ -65,20 +64,6 @@ circles.forEach(function (circle, index) {
 window.addEventListener("mousemove", function(e){
   coords.x = e.clientX;
   coords.y = e.clientY;
-});
-
-// Add hover effect
-const hoverElements = document.querySelectorAll('a, button, input, .radio-group span');
-
-hoverElements.forEach((elem) => {
-  elem.addEventListener('mouseenter', () => {
-    isHovering = true;
-    elem.style.cursor = 'none';
-  });
-  
-  elem.addEventListener('mouseleave', () => {
-    isHovering = false;
-  });
 });
 
 function animateCircles() {

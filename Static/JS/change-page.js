@@ -1,3 +1,4 @@
+
 // Function to load content based on the URL
 const loadPage = async (url) => {
     switch (true) {
