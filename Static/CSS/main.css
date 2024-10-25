@@ -572,3 +572,6 @@ body {
     gap: 10px;
 }
 
+.include-newlines{
+    white-space: pre-wrap;
+}

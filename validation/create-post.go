@@ -24,15 +24,16 @@ func ValidPostTitleCharacters(char rune) bool {
 		strings.ContainsRune(" .,!?", char)
 }
 
-// 1-500 characters, can contain ascii characters and cannot be only whitespace
+// 1-500 characters, can contain ASCII characters (including new lines) and cannot be only whitespace
 func IsValidPostContent(content string) bool {
+	content = strings.ReplaceAll(content, "\r", "")
 	if len(content) < 1 || len(content) > 500 {
 		return false
 	}
 	for _, char := range content {
-		if char < 32 || char > 126 {
+		if (char < 32 || char > 126) && char != 10 {
 			return false
 		}
 	}
-	return strings.TrimSpace(content) != ""
+	return len(strings.Fields(content)) != 0
 }

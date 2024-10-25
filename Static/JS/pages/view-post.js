@@ -12,37 +12,32 @@ async function viewContent(postId) {
     }
     const mainElement = document.querySelector('.page-content');
 
-    // Clear existing content
     mainElement.innerHTML = '';
 
-    // Create content area
     const contentArea = document.createElement('div');
     contentArea.className = 'content-area';
     contentArea.classList.add('mg-center');
-
-    // Create post section
     const postSection = document.createElement('div');
     postSection.className = 'post-section';
 
 
-        const infoContainer = document.createElement('div');
-        infoContainer.className = 'info-container'; 
+    const infoContainer = document.createElement('div');
+    infoContainer.className = 'info-container'; 
     
-        const createdBy = document.createElement('span');
-        createdBy.textContent = 'Created by: X';
+    const createdBy = document.createElement('span');
+    createdBy.textContent = 'Created by: X';
         
-        const createdAt = document.createElement('span');
-        createdAt.textContent = 'Created At: 1970/1/1';
+    const createdAt = document.createElement('span');
+    createdAt.textContent = 'Created At: 1970/1/1';
         
-        const categories = document.createElement('span');
-        categories.textContent = 'Categories: sport';
+    const categories = document.createElement('span');
+    categories.textContent = 'Categories: sport';
     
-        // Append elements to the info container
-        infoContainer.appendChild(createdBy);
-        infoContainer.appendChild(createdAt);
-        infoContainer.appendChild(categories);
+    infoContainer.appendChild(createdBy);
+    infoContainer.appendChild(createdAt);
+    infoContainer.appendChild(categories);
     
-        postSection.appendChild(infoContainer);
+    postSection.appendChild(infoContainer);
 
 
 
@@ -51,11 +46,13 @@ async function viewContent(postId) {
     postTitle.classList.add('text-center');
     postTitle.textContent = targetPost.post_title;
     const postContent = document.createElement('p');
+    postContent.className = 'include-newlines';
     postContent.textContent = targetPost.post_content;
     postSection.appendChild(postTitle);
     postSection.appendChild(postContent);
+
+    postSection.appendChild(document.createElement('hr'));
     
-    // {{ edit_1 }}: Move comment form section inside post section
     const commentFormSection = document.createElement('div');
     commentFormSection.className = 'comment-form-section';
     
@@ -66,7 +63,6 @@ async function viewContent(postId) {
     const form = document.createElement('form');
     form.action = 'post';
 
-    // {{ edit_1 }}: Updated textarea structure
     const inputRow = document.createElement('div');
     inputRow.className = 'input-row';
 
@@ -87,11 +83,10 @@ async function viewContent(postId) {
     inputGroup.appendChild(textarea);
     inputRow.appendChild(inputGroup);
     form.appendChild(inputRow);
-    // {{ edit_1 }}: End of changes
 
     const submitButton = document.createElement('button');
-    submitButton.type = 'submit'; // Set the type to submit
-    submitButton.className = 'button'; // Add the class for styling
+    submitButton.type = 'submit';
+    submitButton.className = 'button'; 
     submitButton.innerHTML = `
         <span></span>
         <span></span>
@@ -102,12 +97,10 @@ async function viewContent(postId) {
     form.appendChild(submitButton);
 
     commentFormSection.appendChild(form);
-    postSection.appendChild(commentFormSection); // Append to postSection instead of contentArea
-    // {{ edit_1 }}: End of changes
-
+    postSection.appendChild(commentFormSection); 
     contentArea.appendChild(postSection);
 
-    // Create comments section
+
     const commentsSection = document.createElement('div');
     commentsSection.className = 'comments-section';
 
@@ -118,7 +111,5 @@ async function viewContent(postId) {
     commentsSection.appendChild(comment1);
 
     contentArea.appendChild(commentsSection);
-
-    // Append the entire content area to the main element
     mainElement.appendChild(contentArea);
 }
