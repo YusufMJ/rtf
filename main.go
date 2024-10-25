@@ -11,7 +11,10 @@ import (
 )
 
 func main() {
+	//frontend
 	http.HandleFunc("/", mainHandler)
+
+	//backend
 	http.HandleFunc("/login", handlers.LoginHandler)
 	http.HandleFunc("/register", handlers.RegisterHandler)
 	http.HandleFunc("/getposts", handlers.GetPostsHandler)

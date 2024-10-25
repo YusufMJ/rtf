@@ -10,6 +10,9 @@ async function viewContent(postId) {
             console.error('Error fetching posts:', error);
         }
     }
+
+    // we will use targetPost.id to send a request for category, we will add a function similar to fetchPosts but its FetchPostCategoryById
+
     const mainElement = document.querySelector('.page-content');
 
     mainElement.innerHTML = '';
@@ -107,7 +110,7 @@ async function viewContent(postId) {
     // Example comment
     const comment1 = document.createElement('div');
     comment1.className = 'comment';
-    comment1.textContent = 'hello';
+    comment1.textContent = 'yori11: hello';
     commentsSection.appendChild(comment1);
 
     contentArea.appendChild(commentsSection);
