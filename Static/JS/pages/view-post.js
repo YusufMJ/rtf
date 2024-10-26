@@ -65,6 +65,7 @@ async function viewContent(postId) {
 
     const form = document.createElement('form');
     form.action = 'post';
+    form.className = 'form-styling'
 
     const inputRow = document.createElement('div');
     inputRow.className = 'input-row';
@@ -109,9 +110,13 @@ async function viewContent(postId) {
 
     // Example comment
     const comment1 = document.createElement('div');
-    comment1.className = 'comment';
+    comment1.className = 'comment include-newlines';
     comment1.textContent = 'yori11: hello';
     commentsSection.appendChild(comment1);
+    const comment2 = comment1
+    commentsSection.appendChild(comment2);
+
+
 
     contentArea.appendChild(commentsSection);
     mainElement.appendChild(contentArea);

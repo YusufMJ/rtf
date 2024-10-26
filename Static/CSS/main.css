@@ -1,6 +1,7 @@
 :root {
     --text-color: white;
     --background-color: #14062d;
+    --background-color-end: #3d1386;
     --header-background-color: black;
     --signup-text-color: black;
     --border-color: black;
@@ -17,14 +18,12 @@
 
 body {
     color: var(--text-color);
-    background-color: var(--background-color);
-        animation: gradientAnimation 10s ease infinite;
-    background: linear-gradient(45deg, #14062d, #3d1386);
+    /* background-color: var(--background-color); */
+    animation: gradientAnimation 10s ease infinite;
+    background: linear-gradient(45deg, var(--background-color), var(--background-color-end));
     background-size: 300% 300%;
     overflow: hidden;
 }
-
-
 
 header {
     padding: 20px;
@@ -59,7 +58,7 @@ header a {
 }
 
 
-/* section to have an underline on hover for the nav elements */
+
 header a.links {
     position: relative;
 }
@@ -104,9 +103,9 @@ header a.links:hover::before {
     width: 100%;
     max-height: calc(100vh - 96px);
     overflow: scroll;
-    -ms-overflow-style: none; /* IE and Edge */
-    scrollbar-width: none; /* Firefox */
-    overflow-y: scroll; /* Allow vertical scrolling */
+    -ms-overflow-style: none; 
+    scrollbar-width: none; 
+    overflow-y: scroll;
 }
 
 .post {
@@ -118,25 +117,24 @@ header a.links:hover::before {
     border: 2px solid var(--post-border-color);
     padding: 15px; 
     margin-bottom: 20px;
-    transition: background-color 0.3s, box-shadow 0.3s; /* Add transition for box-shadow */
+    transition: background-color 0.3s, box-shadow 0.3s;
 }
 
-/* Neon effect on hover */
 .post:hover {
     box-shadow: 0 0 5px #FF69B4,
                 0 0 10px #FF69B4,
-                0 0 15px #FF69B4; /* Neon glow effect */
-    background-color: rgba(255, 255, 255, 0.3); /* Slightly change background on hover */
+                0 0 15px #FF69B4; 
+    background-color: rgba(255, 255, 255, 0.3); 
 }
 
 .post a {
-    color: #FF69B4; /* Link color */
-    text-decoration: none; /* Remove underline */
-    font-weight: bold; /* Make link bold */
+    color: #FF69B4;
+    text-decoration: none; 
+    font-weight: bold; 
 }
 
 .post a:hover {
-    text-decoration: underline; /* Underline on hover */
+    text-decoration: underline; 
 }
 
 .chat {
@@ -146,7 +144,6 @@ header a.links:hover::before {
     max-height: calc(100vh - 96px);
     overflow: scroll;
 }
-
 
 .middle {
     align-self: center;
@@ -181,6 +178,11 @@ header a.links:hover::before {
     background-color: rgba(255, 255, 255, 0.1);
     border-radius: 12px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.content-area{
+    max-width: 500px;
+    width: 90%;
 }
 
 .content-area h1 {
@@ -244,7 +246,7 @@ fieldset.group-input input {
     text-decoration: underline;
 }
 
-/* glowing button */
+
   
 .button {
     position: relative;
@@ -265,7 +267,7 @@ fieldset.group-input input {
 }
 
 .button:hover {
-    background: #FF69B4; /* Hot Pink */
+    background: #FF69B4; 
     color: #4600807c;
     box-shadow: 0 0 5px #FF69B4,
                 0 0 10px #FF69B4,
@@ -530,7 +532,7 @@ body {
 
 /* Post Form */
 .post-section {
-    background-color: rgba(255, 255, 255, 0.1); /* Light background for form */
+    background-color: rgba(255, 255, 255, 0.1); 
     border-radius: 12px;
     padding: 20px;
     margin: 20px 0;
@@ -545,7 +547,7 @@ body {
 
 /* Post Comments */
 .comments-section {
-    background-color: rgba(255, 255, 255, 0.1); /* Light background for comments */
+    background-color: rgba(255, 255, 255, 0.1); 
     border-radius: 12px;
     padding: 15px;
     margin-top: 20px;
@@ -556,13 +558,13 @@ body {
     border-radius: 8px;
     padding: 10px;
     margin-bottom: 10px;
-    background-color: rgba(255, 255, 255, 0.2); /* Slightly transparent background */
-    transition: background-color 0.3s; /* Transition for hover effect */
+    background-color: rgba(255, 255, 255, 0.2); 
+    transition: background-color 0.3s; 
 }
 
 .comment:hover {
-    background-color: rgba(255, 255, 255, 0.3); /* Change background on hover */
-    box-shadow: 0 0 5px #FF69B4; /* Neon glow effect on hover */
+    background-color: rgba(255, 255, 255, 0.3); 
+    box-shadow: 0 0 5px #FF69B4; 
 }
 
 .info-container {
@@ -572,6 +574,18 @@ body {
     gap: 10px;
 }
 
-.include-newlines{
+.include-newlines {
     white-space: pre-wrap;
+    -moz-white-space: pre-wrap;
+    
+    word-break: break-word;
+    overflow-wrap: break-word;
+    
+    line-break: anywhere;
+    
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    -ms-hyphens: auto;
+    -moz-hyphens: auto;
 }
+

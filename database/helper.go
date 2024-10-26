@@ -1,6 +1,9 @@
 package database
 
-import "fmt"
+import (
+	"fmt"
+	"os"
+)
 
 func UniqueNickname(name string) bool {
 	rows, err := DB.Query("SELECT id FROM users WHERE nick = ?", name)
@@ -20,4 +23,14 @@ func UniqueEmail(email string) bool {
 	defer rows.Close()
 
 	return !rows.Next()
+}
+
+func loadSchema(filename string) error {
+	schema, err := os.ReadFile(filename)
+	if err != nil {
+		return err
+	}
+
+	_, err = DB.Exec(string(schema))
+	return err
 }
