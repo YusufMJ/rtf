@@ -1,7 +1,6 @@
 package handlers
 
 import (
-	"fmt"
 	"net/http"
 	"rtf/database"
 	"rtf/response"
@@ -15,8 +14,6 @@ func CreatePostHandler(w http.ResponseWriter, r *http.Request) {
 	post_content := r.FormValue("post-content")
 	post_category := r.Form["category"]
 
-	fmt.Printf("post_category: %v\n", post_category)
-
 	var errorMsg strings.Builder
 
 	if !validation.IsValidPostTitle(post_title) {
@@ -27,13 +24,17 @@ func CreatePostHandler(w http.ResponseWriter, r *http.Request) {
 		errorMsg.WriteString("Post content must be 1-500 characters and cannot be only whitespace\n")
 	}
 
+	if !validation.IsValidCategories(post_category) {
+		errorMsg.WriteString("Post category either empty or not valid\n")
+	}
+
 	post_id, err := database.InsertPost(post_title, post_content, time.Now().Format("2006-01-02 15:04:05"))
 	if err != nil {
-		errorMsg.WriteString(err.Error())
+		errorMsg.WriteString(err.Error() + "\n")
 	}
 	err2 := database.InsertCategory(post_id, post_category)
 	if err2 != nil {
-		errorMsg.WriteString(err2.Error())
+		errorMsg.WriteString(err2.Error() + "\n")
 	}
 
 	if errorMsg.Len() > 0 {
