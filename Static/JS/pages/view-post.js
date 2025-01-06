@@ -31,10 +31,18 @@ async function viewContent(postId) {
     createdBy.textContent = 'Created by: X';
         
     const createdAt = document.createElement('span');
-    createdAt.textContent = 'Created At: 1970/1/1';
+
+    createdAt.textContent = 'Created At: '+targetPost.created_at;
         
     const categories = document.createElement('span');
-    categories.textContent = 'Categories: sport';
+    // call backend, give me caterigories of this post id 17, we will get back the response of all categories
+    const cats = await fetchPostCategories(postId);
+    if (cats && cats.categories) {
+            categories.textContent = 'Categories: ' + cats.categories;
+    } else {
+            categories.textContent = 'Categories: None';
+    }
+
     
     infoContainer.appendChild(createdBy);
     infoContainer.appendChild(createdAt);

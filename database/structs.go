@@ -8,4 +8,10 @@ type Post struct {
 	ID          int    `json:"id"`
 	PostTitle   string `json:"post_title"`
 	PostContent string `json:"post_content"`
+	CreatedAt   string `json:"created_at"`
+}
+
+type Category struct {
+	ID           int    `json:"id"`
+	PostCategory string `json:"post_category"`
 }

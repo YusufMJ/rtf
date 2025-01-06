@@ -1,16 +1,21 @@
 package handlers
 
 import (
+	"fmt"
 	"net/http"
 	"rtf/database"
 	"rtf/response"
 	"rtf/validation"
 	"strings"
+	"time"
 )
 
 func CreatePostHandler(w http.ResponseWriter, r *http.Request) {
 	post_title := r.FormValue("post-title")
 	post_content := r.FormValue("post-content")
+	post_category := r.Form["category"]
+
+	fmt.Printf("post_category: %v\n", post_category)
 
 	var errorMsg strings.Builder
 
@@ -31,7 +36,8 @@ func CreatePostHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	database.InsertPost(post_title, post_content)
+	post_id := database.InsertPost(post_title, post_content, time.Now().Format("2006-01-02 15:04:05"))
+	database.InsertCategory(post_id, post_category)
 
 	responseMessage := response.CreatePost{
 		Success:      true,

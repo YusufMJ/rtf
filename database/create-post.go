@@ -1,15 +1,31 @@
 package database
 
-import "fmt"
+import (
+	"fmt"
+)
 
-func InsertPost(post_title, post_content string) {
-	insertPostSQL := `INSERT INTO posts(post_title, post_content) VALUES (?, ?)`
+func InsertPost(post_title, post_content, created_at string) int {
+	insertPostSQL := `INSERT INTO posts(post_title, post_content, created_at) VALUES (?, ?, ?)`
 	statement, err := DB.Prepare(insertPostSQL)
 	if err != nil {
-		fmt.Println(err.Error())
+		fmt.Println("Error preparing statement:", err.Error())
+		return 0
 	}
-	_, err = statement.Exec(post_title, post_content)
+	defer statement.Close()
+
+	// Execute the statement and get the result
+	result, err := statement.Exec(post_title, post_content, created_at)
 	if err != nil {
-		fmt.Println(err.Error())
+		fmt.Println("Error executing statement:", err.Error())
+		return 0
 	}
+
+	// Retrieve the ID of the newly inserted post
+	postID, err := result.LastInsertId()
+	if err != nil {
+		fmt.Println("Error getting last insert ID:", err.Error())
+		return 0
+	}
+
+	return int(postID)
 }

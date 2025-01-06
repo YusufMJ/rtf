@@ -12,5 +12,26 @@ CREATE TABLE IF NOT EXISTS users (
 CREATE TABLE IF NOT EXISTS posts (
     "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
     "post_title" TEXT,
-    "post_content" TEXT
+    "post_content" TEXT,
+    "created_at" DATETIME DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE TABLE IF NOT EXISTS categories (
+    "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    "post_category" TEXT
+);
+
+CREATE TABLE IF NOT EXISTS post_cat_relation (
+    "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    "post_id" INTEGER NOT NULL,
+    "category_id" INTEGER NOT NULL,
+    FOREIGN KEY ("post_id") REFERENCES posts("id") ON DELETE CASCADE,
+    FOREIGN KEY ("category_id") REFERENCES categories("id") ON DELETE CASCADE
+);
+
+INSERT INTO 'categories' ('post_category') 
+VALUES 
+('general'),
+('entertainment'),
+('education'),
+('sports');
