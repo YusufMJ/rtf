@@ -27,6 +27,15 @@ func CreatePostHandler(w http.ResponseWriter, r *http.Request) {
 		errorMsg.WriteString("Post content must be 1-500 characters and cannot be only whitespace\n")
 	}
 
+	post_id, err := database.InsertPost(post_title, post_content, time.Now().Format("2006-01-02 15:04:05"))
+	if err != nil {
+		errorMsg.WriteString(err.Error())
+	}
+	err2 := database.InsertCategory(post_id, post_category)
+	if err2 != nil {
+		errorMsg.WriteString(err2.Error())
+	}
+
 	if errorMsg.Len() > 0 {
 		responseMessage := response.CreatePost{
 			Success:      false,
@@ -35,9 +44,6 @@ func CreatePostHandler(w http.ResponseWriter, r *http.Request) {
 		response.SendJSONToClient(w, responseMessage, http.StatusBadRequest)
 		return
 	}
-
-	post_id := database.InsertPost(post_title, post_content, time.Now().Format("2006-01-02 15:04:05"))
-	database.InsertCategory(post_id, post_category)
 
 	responseMessage := response.CreatePost{
 		Success:      true,

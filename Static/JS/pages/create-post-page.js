@@ -49,16 +49,31 @@ async function createPost() {
     }
 
     function appendCategories(cats, target) {
-        cats.forEach(cat => {
+        let rowDiv;
+        cats.forEach((cat, index) => {
+            if (index % 2 === 0) {
+                rowDiv = document.createElement('div');
+                rowDiv.className = 'input-row';
+                target.appendChild(rowDiv);
+            }
             let catElement = document.createElement('input');
+            catElement.type = 'checkbox';
+            catElement.value = cat.id;
+            catElement.name = 'category';
+            catElement.id = `category-${cat.id}`;
+            catElement.classList.add('hidden-checkbox');
+
             let catName = document.createElement('label');
-            catName.innerText=cat.post_category;
-            console.log(cat)
-            catElement.type= 'checkbox';
-            catElement.value=cat.id;
-            catElement.name='category';
-            target.appendChild(catName);
-            target.appendChild(catElement);
+            catName.innerText = cat.post_category;
+            catName.setAttribute('for', catElement.id);
+
+            catName.addEventListener('click', () => {
+                // catElement.checked = !catElement.checked;
+                catName.classList.toggle('checked');
+            });
+
+            rowDiv.appendChild(catName);
+            rowDiv.appendChild(catElement);
         });
     }
 

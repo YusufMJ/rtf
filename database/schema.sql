@@ -29,9 +29,11 @@ CREATE TABLE IF NOT EXISTS post_cat_relation (
     FOREIGN KEY ("category_id") REFERENCES categories("id") ON DELETE CASCADE
 );
 
-INSERT INTO 'categories' ('post_category') 
-VALUES 
-('general'),
-('entertainment'),
-('education'),
-('sports');
+INSERT INTO categories (post_category)
+SELECT * FROM (
+    SELECT 'general' AS post_category UNION ALL
+    SELECT 'entertainment' UNION ALL
+    SELECT 'education' UNION ALL
+    SELECT 'sports'
+) AS new_categories
+WHERE NOT EXISTS (SELECT 1 FROM categories);
