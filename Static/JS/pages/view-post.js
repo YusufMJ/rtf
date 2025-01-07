@@ -1,19 +1,20 @@
 async function viewContent(postId) {
+    const mainElement = document.querySelector('.page-content');
     
-    let targetPost = allposts[postId - 1];
-    if (targetPost === undefined) {
-        try {
-            allposts = await fetchPosts(); 
-            console.log(allposts);
-            targetPost = allposts[postId - 1];
-        } catch (error) {
-            console.error('Error fetching posts:', error);
-        }
+    try {
+        const postDetails = await fetchPostById(postId);  
+        console.log(postDetails);  
+
+        targetPost = postDetails;
+    } catch (error) {
+        mainElement.innerHTML = 'Post not found';  
+        console.error('Error fetching posts:', error);  
+        return
     }
+    
 
     // we will use targetPost.id to send a request for category, we will add a function similar to fetchPosts but its FetchPostCategoryById
 
-    const mainElement = document.querySelector('.page-content');
 
     mainElement.innerHTML = '';
 
@@ -69,10 +70,6 @@ async function viewContent(postId) {
     const commentFormSection = document.createElement('div');
     commentFormSection.className = 'comment-form-section';
     
-    const formTitle = document.createElement('h2');
-    formTitle.textContent = 'Add a comment';
-    commentFormSection.appendChild(formTitle);
-
     const form = document.createElement('form');
     form.action = 'post';
     form.className = 'form-styling'
@@ -85,12 +82,12 @@ async function viewContent(postId) {
 
     const label = document.createElement('label');
     label.setAttribute('for', 'post-content');
-    label.textContent = 'Content';
+    label.textContent = 'Add a comment';
 
     const textarea = document.createElement('textarea');
     textarea.id = 'post-content';
     textarea.name = 'post-content';
-    textarea.placeholder = 'Enter your post content';
+    textarea.placeholder = 'comment here!';
     textarea.rows = 4;
 
     inputGroup.appendChild(label);

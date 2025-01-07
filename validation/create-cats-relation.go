@@ -2,8 +2,9 @@ package validation
 
 import (
 	"fmt"
-	"rtf/database"
 	"strconv"
+
+	"rtf/database"
 )
 
 func IsValidCategories(cats []string) bool {

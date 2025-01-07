@@ -1,12 +1,12 @@
 package handlers
 
 import (
-	"fmt"
 	"net/http"
+	"strings"
+
 	"rtf/database"
 	"rtf/response"
 	"rtf/validation"
-	"strings"
 )
 
 func RegisterHandler(w http.ResponseWriter, r *http.Request) {
@@ -70,7 +70,6 @@ func RegisterHandler(w http.ResponseWriter, r *http.Request) {
 	database.InsertUser(nickname, firstname, lastname, email, age, gender, password)
 
 	dataa := database.GetAllNicks()
-	fmt.Printf("dataa: %v\n", dataa)
 
 	responseMessage := response.Register{
 		Success:      true,

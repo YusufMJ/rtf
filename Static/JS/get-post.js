@@ -25,3 +25,13 @@ async function fetchPosts() {
     }
 }
 
+
+
+async function fetchPostById(id) {
+    const response = await fetch('/getpostdetails?post_id=' + id);
+    if (!response.ok) {
+        throw new Error('Failed to fetch post with id ' + id); 
+    }
+    const post = await response.json();
+    return post;  
+}

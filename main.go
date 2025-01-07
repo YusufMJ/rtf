@@ -5,24 +5,26 @@ import (
 	"html/template"
 	"log"
 	"net/http"
+
 	"rtf/handlers"
 
 	_ "github.com/mattn/go-sqlite3"
 )
 
 func main() {
-	//frontend
+	// frontend
 	http.HandleFunc("/", mainHandler)
 
-	//backend
+	// backend
 	http.HandleFunc("/login", handlers.LoginHandler)
 	http.HandleFunc("/register", handlers.RegisterHandler)
 	http.HandleFunc("/getposts", handlers.GetPostsHandler)
 	http.HandleFunc("/createpost", handlers.CreatePostHandler)
 	http.HandleFunc("/getcategories", handlers.GetCategories)
 
-	//information for post
+	// information for post
 	http.HandleFunc("/getpostcategories", handlers.GetPostCategoryHandler)
+	http.HandleFunc("/getpostdetails", handlers.GetPostDetailsHandler)
 
 	http.Handle("/Static/", http.StripPrefix("/Static/", http.FileServer(http.Dir("Static"))))
 	fmt.Println("listening on: http://localhost:2004")
@@ -31,14 +33,13 @@ func main() {
 }
 
 func mainHandler(w http.ResponseWriter, r *http.Request) {
-	//locate the html file
-	//parse the html
-	//execute it
+	// locate the html file
+	// parse the html
+	// execute it
 	tmpl, err := template.ParseFiles("index.html")
 	if err != nil {
-		//give internal server error
+		// give internal server error
 		log.Fatal(err)
-
 	}
 	tmpl.Execute(w, nil)
 }
