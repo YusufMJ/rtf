@@ -28,6 +28,15 @@ func CreatePostHandler(w http.ResponseWriter, r *http.Request) {
 		errorMsg.WriteString("Post category either empty or not valid\n")
 	}
 
+	if errorMsg.Len() > 0 {
+		responseMessage := response.CreatePost{
+			Success:      false,
+			ErrorMessage: errorMsg.String(),
+		}
+		response.SendJSONToClient(w, responseMessage, http.StatusBadRequest)
+		return
+	}
+
 	post_id, err := database.InsertPost(post_title, post_content, time.Now().Format("2006-01-02 15:04:05"))
 	if err != nil {
 		errorMsg.WriteString(err.Error() + "\n")

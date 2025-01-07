@@ -2,14 +2,12 @@ package handlers
 
 import (
 	"encoding/json"
-	"fmt"
 	"net/http"
 	"rtf/database"
 )
 
 func GetPostCategoryHandler(w http.ResponseWriter, r *http.Request) {
 	id := r.URL.Query().Get("post_id")
-	fmt.Printf("id: %v\n", id)
 
 	cats, err := database.GetPostCategory(id)
 	if err != nil {
@@ -17,7 +15,10 @@ func GetPostCategoryHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	
+	if len(cats["categories"]) == 0 {
+		http.Error(w, "invalid post id", http.StatusBadRequest)
+		return
+	}
 
 	w.Header().Set("Content-Type", "application/json")
 

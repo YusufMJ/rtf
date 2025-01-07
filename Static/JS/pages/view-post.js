@@ -32,7 +32,9 @@ async function viewContent(postId) {
         
     const createdAt = document.createElement('span');
 
-    createdAt.textContent = 'Created At: '+targetPost.created_at;
+    const createdDate = new Date(targetPost.created_at);
+    const options = { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+    createdAt.textContent = 'Created on ' + createdDate.toLocaleString('en-US', options);
         
     const categories = document.createElement('span');
     // call backend, give me caterigories of this post id 17, we will get back the response of all categories

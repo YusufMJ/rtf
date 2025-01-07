@@ -23,7 +23,7 @@ async function createPost() {
                     
                       <div class="input-row">
                         <div class="input-group" id="categories-container" style="display:block;">
-                            <label for="post-content">Categories</label>
+                            <div style="font-size: 14px;color: #a0a0ff;padding-bottom:13px;">Categories</div>
 
                         </div>
                     </div>
@@ -46,6 +46,7 @@ async function createPost() {
         appendCategories(cats, document.getElementById("categories-container"));
     } catch (error) {
         console.error('Error fetching cats:', error);
+        document.getElementById("categories-container").innerText ="error fetching categories"
     }
 
     function appendCategories(cats, target) {
