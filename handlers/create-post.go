@@ -2,11 +2,12 @@ package handlers
 
 import (
 	"net/http"
+	"strings"
+	"time"
+
 	"rtf/database"
 	"rtf/response"
 	"rtf/validation"
-	"strings"
-	"time"
 )
 
 func CreatePostHandler(w http.ResponseWriter, r *http.Request) {
@@ -17,7 +18,7 @@ func CreatePostHandler(w http.ResponseWriter, r *http.Request) {
 	var errorMsg strings.Builder
 
 	if !validation.IsValidPostTitle(post_title) {
-		errorMsg.WriteString("Post title must be 1-20 characters and cannot be only whitespace\n")
+		errorMsg.WriteString("Post title must be 1-20 characters (only letters, numbers, spaces, and punctuation are valid) and cannot be only whitespace\n")
 	}
 
 	if !validation.IsValidPostContent(post_content) {

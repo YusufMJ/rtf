@@ -13,7 +13,7 @@ func RegisterHandler(w http.ResponseWriter, r *http.Request) {
 	nickname := r.FormValue("nick-name")
 	firstname := r.FormValue("first-name")
 	password := r.FormValue("password")
-	confirmpassword := r.FormValue("confirm-password") // Added confirm password
+	confirmpassword := r.FormValue("confirm-password")
 	lastname := r.FormValue("last-name")
 	email := r.FormValue("email")
 	age := r.FormValue("age")
@@ -34,7 +34,7 @@ func RegisterHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if !validation.IsValidAge(age) {
-		errorMsg.WriteString("Age must be in the range of 15-150\n")
+		errorMsg.WriteString("Age must be in the range of 12-120\n")
 	}
 
 	if !validation.IsValidGender(gender) {
