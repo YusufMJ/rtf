@@ -1,6 +1,8 @@
 package database
 
 import (
+	"time"
+
 	_ "github.com/mattn/go-sqlite3"
 )
 
@@ -18,6 +20,16 @@ type Category struct {
 
 type Comment struct {
 	ID          int    `json:"id"`
-	PostComment   string `json:"post_comment"`
-	UserName string `json:"user_name"`
+	PostComment string `json:"post_comment"`
+	UserName    string `json:"user_name"`
+}
+
+type ChatMessageDB struct {
+	ID             int       `json:"id"`
+	Message        bool      `json:"message"`
+	MessageContent string    `json:"messageContent"`
+	Type           string    `json:"type"`
+	Receiver       string    `json:"receiver"`
+	Sender         string    `json:"sender"`
+	Timestamp      time.Time `json:"timestamp"`
 }

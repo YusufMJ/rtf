@@ -28,6 +28,10 @@ func main() {
 	http.HandleFunc("/getpostcategories", handlers.GetPostCategoryHandler)
 	http.HandleFunc("/getpostdetails", handlers.GetPostDetailsHandler)
 
+	// chat
+	http.HandleFunc("/sendMessage", handlers.SendMessageHandler)
+	http.HandleFunc("/loadOldMessages", handlers.LoadOldMessagesHandler)
+
 	http.Handle("/Static/", http.StripPrefix("/Static/", http.FileServer(http.Dir("Static"))))
 	fmt.Println("listening on: http://localhost:2004")
 	err := http.ListenAndServe(":2004", nil)

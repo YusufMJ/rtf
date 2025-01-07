@@ -608,3 +608,24 @@ body {
     text-shadow: 0 0 5px #FF69B4, 0 0 10px #FF69B4;
     color: #FF69B4;
 }
+
+.chat-container{
+    padding: 0px 200px;
+}
+
+.chat-messages {
+    background-color: rgba(255, 255, 255, 0.212); 
+    color: black;
+    border-radius: 10px; 
+    max-height: 280px;
+    overflow: scroll;
+    padding: 0px 20px;
+}
+.chat-message {
+    margin-bottom: 10px;
+    padding: 8px; 
+    border-radius: 5px; 
+    background-color: rgba(197, 73, 255, 0.8); 
+    text-align: left;
+    word-break: break-all;
+}
