@@ -21,6 +21,8 @@ func main() {
 	http.HandleFunc("/getposts", handlers.GetPostsHandler)
 	http.HandleFunc("/createpost", handlers.CreatePostHandler)
 	http.HandleFunc("/getcategories", handlers.GetCategories)
+	http.HandleFunc("/addcomment", handlers.AddComment)
+	http.HandleFunc("/getcomments", handlers.GetComments)
 
 	// information for post
 	http.HandleFunc("/getpostcategories", handlers.GetPostCategoryHandler)

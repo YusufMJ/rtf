@@ -35,3 +35,12 @@ async function fetchPostById(id) {
     const post = await response.json();
     return post;  
 }
+
+async function fetchCommentsById(id) {
+    const response = await fetch('/getcomments?post_id=' + id);
+    if (!response.ok) {
+        throw new Error('Failed to fetch post with id ' + id); 
+    }
+    const comments = await response.json();
+    return comments;  
+}

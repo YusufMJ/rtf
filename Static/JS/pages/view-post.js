@@ -71,8 +71,12 @@ async function viewContent(postId) {
     commentFormSection.className = 'comment-form-section';
     
     const form = document.createElement('form');
-    form.action = 'post';
+    form.action = 'addcomment';
+    form.id = 'comment_form';
     form.className = 'form-styling'
+    form.addEventListener('submit', function (event) {
+        commentSubmit(event);
+    });
 
     const inputRow = document.createElement('div');
     inputRow.className = 'input-row';
@@ -81,19 +85,33 @@ async function viewContent(postId) {
     inputGroup.className = 'input-group';
 
     const label = document.createElement('label');
-    label.setAttribute('for', 'post-content');
+    label.setAttribute('for', 'post-comment');
     label.textContent = 'Add a comment';
 
     const textarea = document.createElement('textarea');
-    textarea.id = 'post-content';
-    textarea.name = 'post-content';
+    textarea.id = 'post-comment';
+    textarea.name = 'post-comment';
     textarea.placeholder = 'comment here!';
     textarea.rows = 4;
+    const userIdInput = document.createElement('input');
+    userIdInput.type = 'hidden';
+    userIdInput.name = 'user-id';
+    userIdInput.value = 1;
+    const postIdInput = document.createElement('input');
+    postIdInput.type = 'hidden';
+    postIdInput.name = 'post-id';
+    postIdInput.value = postId;
 
     inputGroup.appendChild(label);
     inputGroup.appendChild(textarea);
+    inputGroup.appendChild(userIdInput);
+    inputGroup.appendChild(postIdInput);
     inputRow.appendChild(inputGroup);
     form.appendChild(inputRow);
+
+    errorDiv = document.createElement('div');
+    errorDiv.id = 'error_field_cp';
+    form.appendChild(errorDiv);
 
     const submitButton = document.createElement('button');
     submitButton.type = 'submit';
@@ -116,12 +134,30 @@ async function viewContent(postId) {
     commentsSection.className = 'comments-section';
 
     // Example comment
-    const comment1 = document.createElement('div');
-    comment1.className = 'comment include-newlines';
-    comment1.textContent = 'yori11: hello';
-    commentsSection.appendChild(comment1);
-    const comment2 = comment1
-    commentsSection.appendChild(comment2);
+
+    try {
+        const commentsArray = await fetchCommentsById(postId);  
+        console.log("yjf",commentsArray);  
+
+        if (commentsArray==null){
+            commentsSection.innerText="no comments"
+            contentArea.appendChild(commentsSection);
+            mainElement.appendChild(contentArea);
+            return
+        }
+        
+        commentsArray.forEach(element => {
+            let comment = document.createElement('div');
+            comment.className = 'comment include-newlines';
+            comment.textContent = element.user_name+": "+element.post_comment;
+            commentsSection.appendChild(comment);
+        });
+    } catch (error) {
+        // mainElement.innerHTML = 'comment not found';  
+        console.error('Error fetching posts:', error);  
+        return
+    }
+
 
 
 

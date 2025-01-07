@@ -15,3 +15,9 @@ type Category struct {
 	ID           int    `json:"id"`
 	PostCategory string `json:"post_category"`
 }
+
+type Comment struct {
+	ID          int    `json:"id"`
+	PostComment   string `json:"post_comment"`
+	UserName string `json:"user_name"`
+}

@@ -71,3 +71,30 @@ function postSubmit(event){
       console.error('Error:', error);
     });
 }
+
+function commentSubmit(event){
+  event.preventDefault(); 
+  // Capture the form data
+  const form = document.getElementById('comment_form');
+  const formData = new FormData(form);
+
+  // Send the form data using fetch
+  fetch('/addcomment', {
+    method: 'POST',
+    body: formData,
+  })
+    .then(response => response.json()) // Assuming the response is JSON
+    .then(data => {
+      // Handle the response data
+      if (!data.success){
+        document.getElementById("error_field_cp").innerText = data.error_message
+        console.log(data)
+        return
+      }
+      document.getElementById("error_field_cp").innerText = ""
+      alert("comment added!")
+    })
+    .catch(error => {
+      console.error('Error:', error);
+    });
+}

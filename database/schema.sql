@@ -39,3 +39,13 @@ SELECT * FROM (
     SELECT 'sports'
 ) AS new_categories
 WHERE NOT EXISTS (SELECT 1 FROM categories);
+
+
+CREATE TABLE IF NOT EXISTS comments (
+    "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    "post_comment" TEXT,
+    "user_id" INTEGER NOT NULL,
+    "post_id" INTEGER NOT NULL,
+    FOREIGN KEY ("user_id") REFERENCES users("id") ON DELETE CASCADE,
+    FOREIGN KEY ("post_id") REFERENCES posts("id") ON DELETE CASCADE
+);
