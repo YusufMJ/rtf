@@ -18,6 +18,10 @@ const loadPage = async (url) => {
             const postId = url.split('/').pop(); 
             viewContent(postId)
             break;
+        case /^\/chat\/\w+$/.test(url): 
+            const recipentname = url.split('/').pop(); 
+            viewChat(recipentname)
+            break;
         case url === `/signup`:
             register();
             break

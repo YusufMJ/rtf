@@ -39,7 +39,7 @@ function loginSubmit(event){
       .then(response => response.json()) // Assuming the response is JSON
       .then(data => {
         // Handle the response data
-       alert(data);
+       console.log(data);
       })
       .catch(error => {
         console.error('Error:', error);

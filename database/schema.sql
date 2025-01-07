@@ -8,7 +8,8 @@ CREATE TABLE IF NOT EXISTS users (
     "email" TEXT,
     "age" INTEGER,
     "gender" TEXT,
-    "password" TEXT
+    "password" TEXT,
+    "session_id" TEXT UNIQUE
 );
 
 CREATE TABLE IF NOT EXISTS posts (
