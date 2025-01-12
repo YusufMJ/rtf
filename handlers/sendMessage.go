@@ -35,7 +35,7 @@ func SendMessageHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	msg.Timestamp = timestamp
 	// Broadcast the chat message to the chatBroadcast channel
-	// chatBroadcast <- msg
+	chatBroadcast <- msg
 
 	fmt.Printf("Received message from %s to %s: %s\n", msg.Sender, msg.Receiver, msg.MessageContent)
 	// Respond with a success status

@@ -1,6 +1,8 @@
 module rtf
 
-go 1.21
+go 1.22.0
+
+toolchain go1.23.4
 
 require (
 	github.com/gofrs/uuid v4.4.0+incompatible

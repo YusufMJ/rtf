@@ -30,9 +30,11 @@ function initializeWebSocket() {
 
             // Handle chat messages
             if (msg.type === 'chatMessage') {
+                console.log(msg)
+                console.log("hello")
                 const chatMessagesDiv = document.querySelector('.chat-messages'); // Get the chat messages div
                 if (chatMessagesDiv) { // Check if the element exists
-                    addChatMessage(msg, chatMessagesDiv); // Call the new function to add the message
+                    addChatMessage(msg, chatMessagesDiv, window.location.pathname.split('/').pop());
                 } else {
                     console.error('chatMessagesDiv not found'); // Log an error if the element is not found
                 }
