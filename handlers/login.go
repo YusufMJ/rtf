@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"fmt"
 	"net/http"
 	"strings"
 
@@ -16,15 +17,18 @@ func LoginHandler(w http.ResponseWriter, r *http.Request) {
 	IsRegistered := true
 
 	_, sid, err := database.Login(nickname, password, r)
-	if err != nil && (err.Error() == "invalid credentials" || err.Error() == "user already has an active session" || err.Error() == "sql: no rows in result set") {
+	if err != nil && (err.Error() == "invalid credentials" || err.Error() == "sql: no rows in result set") {
 		// bad request
 		w.WriteHeader(http.StatusBadRequest)
 		errorMsg.WriteString(http.StatusText(http.StatusBadRequest) + "\n")
 		IsRegistered = false
+
 	} else if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 		errorMsg.WriteString(http.StatusText(http.StatusInternalServerError) + "\n")
 		IsRegistered = false
+		fmt.Println("we are there6", errorMsg.String())
+
 	}
 
 	if errorMsg.Len() > 0 {

@@ -90,9 +90,15 @@ function loadOldMessages(receiver, chatMessagesDiv) {
             messages.forEach(msg => {
                 const messageDiv = document.createElement('div');
                 messageDiv.dataset.messageId = msg.id; 
-                messageDiv.textContent = `${msg.sender} (${new Date(msg.timestamp).toLocaleString()}): ${msg.messageContent}`;
+                // messageDiv.textContent = `${msg.sender} (${new Date(msg.timestamp).toLocaleString()}): ${msg.messageContent}`;
+                messageDiv.textContent = `${msg.messageContent}`;
                 messageDiv.className='chat-message';
+                if (msg.receiver == receiver){
+                    messageDiv.style.alignSelf= "end";
+                    messageDiv.style.backgroundColor= "rgb(255 241 252 / 80%)";
+                }
                 chatMessagesDiv.prepend(messageDiv); 
+                
                 console.log("we got these", msg)
             });
         })

@@ -3,6 +3,7 @@ package handlers
 import (
 	"fmt"
 	"net/http"
+	"strconv"
 	"strings"
 
 	"rtf/database"
@@ -12,7 +13,16 @@ import (
 func AddComment(w http.ResponseWriter, r *http.Request) {
 	post_id := r.FormValue("post-id")
 	post_comment := r.FormValue("post-comment")
-	user_id := r.FormValue("user-id")
+
+	cook, _ := r.Cookie("session_id")
+
+	uid, err := database.GetAuthorFromSession(cook.Value)
+	if err != nil {
+		fmt.Println("error in grtting id for comment")
+		return
+	}
+
+	user_id := strconv.Itoa(uid)
 
 	var errorMsg strings.Builder
 

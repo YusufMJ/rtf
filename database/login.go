@@ -54,9 +54,9 @@ func Login(nameOrEmail, inputPassword string, r *http.Request) (int, uuid.UUID, 
 		return 0, uuid.Nil, err
 	}
 
-	cook, valid := r.Cookie("session_id")
+	_, valid := r.Cookie("session_id")
 
-	if valid != nil || cook.Value != "" {
+	if valid != nil {
 		return 0, uuid.Nil, fmt.Errorf("user already has an active session")
 	}
 
