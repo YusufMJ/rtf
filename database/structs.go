@@ -11,6 +11,7 @@ type Post struct {
 	PostTitle   string `json:"post_title"`
 	PostContent string `json:"post_content"`
 	CreatedAt   string `json:"created_at"`
+	Username    string `json:"username"`
 }
 
 type Category struct {

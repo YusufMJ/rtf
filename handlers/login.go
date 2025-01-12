@@ -2,36 +2,48 @@ package handlers
 
 import (
 	"net/http"
+	"strings"
 
 	"rtf/database"
 	"rtf/response"
-
-	"github.com/gofrs/uuid"
 )
 
 func LoginHandler(w http.ResponseWriter, r *http.Request) {
 	nickname := r.FormValue("nick-name")
 	password := r.FormValue("password")
-	IsRegistered := database.IsRegistered(nickname, password)
+	var errorMsg strings.Builder
+
+	IsRegistered := true
+
+	_, sid, err := database.Login(nickname, password, r)
+	if err != nil && (err.Error() == "invalid credentials" || err.Error() == "user already has an active session" || err.Error() == "sql: no rows in result set") {
+		// bad request
+		w.WriteHeader(http.StatusBadRequest)
+		errorMsg.WriteString(http.StatusText(http.StatusBadRequest) + "\n")
+		IsRegistered = false
+	} else if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		errorMsg.WriteString(http.StatusText(http.StatusInternalServerError) + "\n")
+		IsRegistered = false
+	}
+
+	if errorMsg.Len() > 0 {
+		responseMessage := response.Login{
+			Success:      true,
+			IsLoggedIn:   IsRegistered,
+			ErrorMessage: errorMsg.String(),
+		}
+		response.SendJSONToClient(w, responseMessage, http.StatusOK)
+		return
+	}
+
+	OverWriteCookieValue(w, r, sid)
 
 	responseMessage := response.Login{
 		Success:      true,
 		IsLoggedIn:   IsRegistered,
-		ErrorMessage: "",
+		ErrorMessage: errorMsg.String(),
 	}
 
 	response.SendJSONToClient(w, responseMessage, http.StatusOK)
-}
-
-func getUUID(r *http.Request) uuid.UUID {
-	cook, valid := r.Cookie("session_id")
-	// Check if the user already has an active session
-	if valid != nil || cook.Value != "" {
-		return uuid.Nil
-	}
-
-	// newSessionID := uuid.gen()
-
-	return uuid.Nil
-
 }

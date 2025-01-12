@@ -16,7 +16,10 @@ CREATE TABLE IF NOT EXISTS posts (
     "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
     "post_title" TEXT,
     "post_content" TEXT,
-    "created_at" DATETIME DEFAULT CURRENT_TIMESTAMP
+    "user_id" INTEGER NOT NULL,
+    "created_at" DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY ("user_id") REFERENCES users("id") ON DELETE CASCADE
+
 );
 
 CREATE TABLE IF NOT EXISTS categories (

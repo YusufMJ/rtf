@@ -39,6 +39,10 @@ function loginSubmit(event){
       .then(response => response.json()) // Assuming the response is JSON
       .then(data => {
         // Handle the response data
+        if (data.message){
+          showHeader(true)
+          navigateTo('/')
+        }
        console.log(data);
       })
       .catch(error => {

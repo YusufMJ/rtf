@@ -10,14 +10,21 @@ import (
 )
 
 func SendMessageHandler(w http.ResponseWriter, r *http.Request) {
-	sender := "1"
+	cook, _ := r.Cookie("session_id")
+	fmt.Printf("cook.Value: %v\n", cook.Value)
+	username, err := database.GetUsernameFromSession(cook.Value)
+	if err != nil {
+		http.Error(w, "Internal server error", http.StatusInternalServerError)
+		return
+	}
+	fmt.Printf("username: %v\n", username)
 	var msg database.ChatMessageDB
 	if err := json.NewDecoder(r.Body).Decode(&msg); err != nil {
 		fmt.Printf("err: %v\n", err)
 		http.Error(w, "Bad request", http.StatusBadRequest)
 		return
 	}
-	msg.Sender = sender
+	msg.Sender = username
 	msg.Message = true
 	// Save the message to the database
 	timestamp, err := database.InsertMessage(msg.Sender, msg.Receiver, msg.MessageContent)

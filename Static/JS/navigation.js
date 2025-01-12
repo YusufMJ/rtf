@@ -16,4 +16,4 @@ window.onpopstate = () => {
     loadPage(location.pathname);
 };
 
-loadPage(location.pathname);
+checkAuthorization(location.pathname)

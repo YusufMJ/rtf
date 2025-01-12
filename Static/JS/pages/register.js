@@ -65,7 +65,7 @@ function register() {
                         <span></span>
                         Sign Up
                     </button>
-                    <div class="group-input secondary-color"> 
+                    <div style="color:white;" class="group-input secondary-color"> 
                         Already have an account? <a href="/signin" data-link>Login</a>
                     </div>
                 </form>

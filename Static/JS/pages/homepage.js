@@ -1,19 +1,38 @@
 let allposts = []
 
 async function homepage() {
-    try {
-        allposts = await fetchPosts(); 
+    const allposts = await fetchPosts();
+
+    if (allposts === null) {
+        displayPosts("You are not authorized, please login to view the posts", false);
+    } else {
         console.log(allposts);
-        displayPosts(allposts);
-    } catch (error) {
-        console.error('Error fetching posts:', error);
+        displayPosts(allposts, true);
     }
 }
 
-function displayPosts(posts) {
+async function fetchPosts() {
+    const response = await fetch('/getposts');
+    
+    if (!response.ok || response.status === 401) {
+        return null;
+    }
+
+    const posts = await response.json();
+    console.log("pososo", posts)
+    return posts;
+}
+
+
+function displayPosts(posts, authed) {
     const mainElement = document.querySelector('.page-content'); 
 
     mainElement.innerHTML = '';
+
+    if (!authed){
+        mainElement.innerText = posts;
+        return
+    }
 
     // Check if posts are null or empty
     if (!posts || posts.length === 0) {

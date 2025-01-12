@@ -38,7 +38,17 @@ func CreatePostHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	post_id, err := database.InsertPost(post_title, post_content, time.Now().Format("2006-01-02 15:04:05"))
+	cook, err := r.Cookie("session_id")
+	if err != nil {
+		errorMsg.WriteString(err.Error() + "\n")
+	}
+
+	userid, err := database.GetAuthorFromSession(cook.Value)
+	if err != nil {
+		errorMsg.WriteString(err.Error() + "\n")
+	}
+
+	post_id, err := database.InsertPost(userid, post_title, post_content, time.Now().Format("2006-01-02 15:04:05"))
 	if err != nil {
 		errorMsg.WriteString(err.Error() + "\n")
 	}

@@ -25,6 +25,9 @@ const loadPage = async (url) => {
         case url === `/signup`:
             register();
             break
+        case url ===`/logout`:
+            logout();
+            break;
         default:
             document.body.innerHTML = '<h1>404 Not Found</h1>';
     }

@@ -3,7 +3,12 @@ package database
 import "fmt"
 
 func GetPosts() ([]Post, error) {
-	rows, err := DB.Query("SELECT id, post_title, post_content, created_at FROM posts")
+	rows, err := DB.Query(
+		`SELECT p.id, p.post_title, p.post_content, p.created_at, u.nick
+	FROM posts p
+	JOIN users u ON p.user_id = u.id
+	`)
+
 	if err != nil {
 		return nil, err
 	}
@@ -12,7 +17,7 @@ func GetPosts() ([]Post, error) {
 	var posts []Post
 	for rows.Next() {
 		var post Post
-		if err := rows.Scan(&post.ID, &post.PostTitle, &post.PostContent, &post.CreatedAt); err != nil {
+		if err := rows.Scan(&post.ID, &post.PostTitle, &post.PostContent, &post.CreatedAt, &post.Username); err != nil {
 			return nil, err
 		}
 		posts = append(posts, post)
@@ -22,7 +27,11 @@ func GetPosts() ([]Post, error) {
 }
 
 func GetPostById(post_id string) (Post, error) {
-	rows, err := DB.Query("SELECT id, post_title, post_content, created_at FROM posts WHERE id = ?", post_id)
+	rows, err := DB.Query(`
+        SELECT p.id, p.post_title, p.post_content, p.created_at, u.nick
+        FROM posts p
+        JOIN users u ON p.user_id = u.id
+        WHERE p.id = ?`, post_id)
 	if err != nil {
 		return Post{}, err
 	}
@@ -30,9 +39,10 @@ func GetPostById(post_id string) (Post, error) {
 
 	if rows.Next() {
 		var post Post
-		if err := rows.Scan(&post.ID, &post.PostTitle, &post.PostContent, &post.CreatedAt); err != nil {
+		if err := rows.Scan(&post.ID, &post.PostTitle, &post.PostContent, &post.CreatedAt, &post.Username); err != nil {
 			return Post{}, err
 		}
+
 		return post, nil
 	}
 

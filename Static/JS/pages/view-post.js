@@ -29,7 +29,7 @@ async function viewContent(postId) {
     infoContainer.className = 'info-container'; 
     
     const createdBy = document.createElement('span');
-    createdBy.textContent = 'Created by: X';
+    createdBy.textContent = 'Created by: '+targetPost.username;
         
     const createdAt = document.createElement('span');
 
@@ -38,7 +38,7 @@ async function viewContent(postId) {
     createdAt.textContent = 'Created on ' + createdDate.toLocaleString('en-US', options);
         
     const categories = document.createElement('span');
-    // call backend, give me caterigories of this post id 17, we will get back the response of all categories
+
     const cats = await fetchPostCategories(postId);
     if (cats && cats.categories) {
             categories.textContent = 'Categories: ' + cats.categories;

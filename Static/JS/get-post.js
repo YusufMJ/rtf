@@ -15,7 +15,7 @@
 async function fetchPosts() {
     try {
         const response = await fetch('/getposts'); 
-        if (!response.ok) {
+        if (!response.ok || response.status==401) {
             throw new Error('Failed to fetch posts');
         }
         const posts = await response.json();

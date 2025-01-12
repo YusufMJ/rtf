@@ -26,7 +26,7 @@ function login() {
                         <span></span>
                         Login
                     </button>
-                    <div class="group-input secondary-color"> 
+                    <div style="color:white;" class="group-input secondary-color"> 
                         Don't have an account? <a href="/signup" data-link>Sign Up</a>
                     </div>
                 </form>
