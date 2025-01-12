@@ -8,7 +8,7 @@ func GetMessagesAfterId(sender, receiver, lastMessageId string, limit int) ([]Ch
 		FROM messages 
 		WHERE ((sender = ? AND receiver = ?) OR (sender = ? AND receiver = ?))
 		AND (? = '' OR id < ?)
-		ORDER BY timestamp DESC 
+		ORDER BY id DESC
 		LIMIT ?`
 	rows, err := DB.Query(query, sender, receiver, receiver, sender, lastMessageId, lastMessageId, limit)
 	if err != nil {

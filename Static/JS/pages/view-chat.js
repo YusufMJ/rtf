@@ -88,26 +88,26 @@ function loadOldMessages(receiver, chatMessagesDiv) {
         .then(response => response.json())
         .then(messages => {
             messages.forEach(msg => {
-                addChatMessage(msg, chatMessagesDiv, receiver);
+                addChatMessage(msg, chatMessagesDiv, receiver, true);
             });
         })
         .catch(error => console.error('Error loading messages:', error))
         .finally(() => {
             isLoadingMessages = false;
             if (lastMessageDiv==null){
-                scrollReset();
+                scrollReset(true);
             } 
         });
 }
 
 
-function scrollReset() {
+function scrollReset(top) {
   const chatContainer = document.querySelector(".chat-messages");
-  chatContainer.scrollTop = chatContainer.scrollHeight;
+  chatContainer.scrollTop = top ? -chatContainer.scrollHeight : chatContainer.scrollHeight;
 };
 
 
-function addChatMessage(msg, chatMessagesDiv, receiver) {
+function addChatMessage(msg, chatMessagesDiv, receiver, prepend) {
     const messageDiv = document.createElement('div');
     messageDiv.dataset.messageId = msg.id;
     messageDiv.textContent = `${msg.messageContent}`;
@@ -117,5 +117,5 @@ function addChatMessage(msg, chatMessagesDiv, receiver) {
         messageDiv.style.alignSelf = "end";
         messageDiv.style.backgroundColor = "rgb(255 241 252 / 80%)";
     }
-    chatMessagesDiv.prepend(messageDiv);
+    prepend ? chatMessagesDiv.prepend(messageDiv) : chatMessagesDiv.appendChild(messageDiv);
 }
