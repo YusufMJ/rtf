@@ -56,31 +56,7 @@ function displayPosts(posts, authed) {
     PostsContainer.classList.add('posts-container')
     
     posts.forEach(post => {
-        const postElement = document.createElement('div'); 
-        postElement.classList.add('post');
-
-        // Add spans for animation
-        for (let i = 0; i < 4; i++) {
-            const span = document.createElement('span');
-            postElement.appendChild(span);
-        }
-
-        const titleElement = document.createElement('h2');
-        titleElement.textContent = post.post_title;
-
-        const contentElement = document.createElement('p');
-        contentElement.textContent = post.post_content;
-
-        const viewElement = document.createElement('a');
-        viewElement.textContent = "view more";
-        viewElement.href="/post/"+post.id;
-        viewElement.setAttribute("data-link", "");
-
-        postElement.appendChild(titleElement);
-        postElement.appendChild(contentElement);
-        postElement.appendChild(viewElement);
-
-        PostsContainer.appendChild(postElement);
+        createAndAppendPost(post, PostsContainer);
     });
 
   
@@ -104,4 +80,31 @@ function UpdateClickListeners() {
 function handleLinkClick(e) {
     e.preventDefault();
     navigateTo(this.getAttribute('href'));
+}
+
+function createAndAppendPost(post, destination) {
+    const postElement = document.createElement('div');
+    postElement.classList.add('post');
+
+    for (let i = 0; i < 4; i++) {
+        const span = document.createElement('span');
+        postElement.appendChild(span);
+    }
+
+    const titleElement = document.createElement('h2');
+    titleElement.textContent = post.post_title;
+
+    const contentElement = document.createElement('p');
+    contentElement.textContent = post.post_content;
+
+    const viewElement = document.createElement('a');
+    viewElement.textContent = "view more";
+    viewElement.href = `/post/${post.id}`;
+    viewElement.setAttribute("data-link", "");
+
+    postElement.appendChild(titleElement);
+    postElement.appendChild(contentElement);
+    postElement.appendChild(viewElement);
+
+    destination.appendChild(postElement);
 }

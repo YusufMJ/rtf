@@ -71,5 +71,15 @@ func CreatePostHandler(w http.ResponseWriter, r *http.Request) {
 		ErrorMessage: "",
 	}
 
+	var msg Message
+	msg.Message = true
+	msg.Type = "post"
+	msg.Post = database.Post{
+		ID:          post_id,
+		PostTitle:   post_title,
+		PostContent: post_content,
+	}
+	broadcast <- msg
+
 	response.SendJSONToClient(w, responseMessage, http.StatusOK)
 }

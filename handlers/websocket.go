@@ -14,20 +14,23 @@ import (
 )
 
 var (
-	clients   = make(map[*websocket.Conn]string) // Track connected clients with their usernames
-	broadcast = make(chan Message)               // Channel for broadcasting messages
-	mu        sync.Mutex                         // Mutex to protect access to clients
+	clients   = make(map[*websocket.Conn]string)
+	broadcast = make(chan Message)
+	mu        sync.Mutex
 )
 
 type Message struct {
-	Message     bool     `json:"message"`
-	Type        string   `json:"type"`
-	OnlineUsers []string `json:"onlineusers,omitempty"` // List of online users
+	Message     bool             `json:"message"`
+	Type        string           `json:"type"`
+	PostID      string           `json:"postid,omitempty"`
+	Comment     database.Comment `json:"comment,omitempty"`
+	Post        database.Post    `json:"post,omitempty"`
+	OnlineUsers []string         `json:"onlineusers,omitempty"`
 }
 
 var upgrader = websocket.Upgrader{
 	CheckOrigin: func(r *http.Request) bool {
-		return true // Allow all origins
+		return true
 	},
 }
 
@@ -61,66 +64,64 @@ func WebSocketHandler(w http.ResponseWriter, r *http.Request) {
 		log.Println("Error in getting author", err)
 		return
 	}
-	// Check if the username is already connected
+
 	for client, user := range clients {
 		if user == username {
-			// Close the old connection
 			client.Close()
-			delete(clients, client) // Remove the old client from the map
+			delete(clients, client)
 			fmt.Println("Closed old connection for user:", username)
 			break
 		}
 	}
-	// Register new client with username
-	clients[conn] = username // Store username directly
-	// Send a message to the client indicating successful connection
+
+	clients[conn] = username
+
 	msg := Message{
 		Message: true,
 		Type:    "connected",
 	}
+
 	err = conn.WriteJSON(msg)
 	if err != nil {
 		fmt.Println("Error sending connection message:", err)
 		return
 	}
 	fmt.Println(username, " has connected")
-	// Broadcast the updated list of online users
+
 	broadcastOnlineUsers()
-	// Example of how you might handle messages from this client
+
 	for {
 		var msg Message
 		err := conn.ReadJSON(&msg)
 		if err != nil {
 			fmt.Println("Error reading json:", err)
-			delete(clients, conn)  // Remove client on disconnect
-			broadcastOnlineUsers() // Broadcast updated list on disconnect
+			delete(clients, conn)
+			broadcastOnlineUsers()
 			break
 		}
-		// Handle the message from client if needed
+
 		fmt.Println("Received message:", msg)
 	}
 }
 
 func HandleMessages() {
 	for {
-		// Wait for the next broadcast message
 		msg := <-broadcast
-		mu.Lock() // Lock the mutex before accessing the clients map
+		mu.Lock()
 		for client := range clients {
-			muWrite.Lock() // Lock for writing to the WebSocket
+			muWrite.Lock()
 			err := client.WriteJSON(msg)
-			muWrite.Unlock() // Unlock after writing
+			muWrite.Unlock()
 			if err != nil {
 				fmt.Println("Error broadcasting message:", err)
 				client.Close()
-				delete(clients, client) // Remove the client from the map on error
+				delete(clients, client)
 			}
 		}
-		mu.Unlock() // Unlock the mutex after done
+		mu.Unlock()
 	}
 }
 
-// Function to broadcast the list of online users
 func broadcastOnlineUsers() {
 	onlineUsers := make([]string, 0, len(clients))
 	for _, username := range clients {
@@ -144,37 +145,35 @@ type ChatMessage struct {
 }
 
 var (
-	muWrite       sync.Mutex                          // Mutex for writing to WebSocket connections
-	chatBroadcast = make(chan database.ChatMessageDB) // Channel for broadcasting chat messages
+	muWrite       sync.Mutex
+	chatBroadcast = make(chan database.ChatMessageDB)
 )
 
 func HandleChatMessages() {
 	for {
-		// Wait for the next chat message
 		msg := <-chatBroadcast
-		// Send the message to the sender
 		for client, username := range clients {
 			if username == msg.Sender {
-				muWrite.Lock() // Lock for writing to the WebSocket
+				muWrite.Lock()
 				err := client.WriteJSON(msg)
-				muWrite.Unlock() // Unlock after writing
+				muWrite.Unlock()
 				if err != nil {
 					fmt.Println("Error broadcasting chat message to sender:", err)
 					client.Close()
-					delete(clients, client) // Remove the client from the map on error
+					delete(clients, client)
 				}
 			}
 		}
-		// Send the message to the recipient
+
 		for client, username := range clients {
 			if username == msg.Receiver {
-				muWrite.Lock() // Lock for writing to the WebSocket
+				muWrite.Lock()
 				err := client.WriteJSON(msg)
-				muWrite.Unlock() // Unlock after writing
+				muWrite.Unlock()
 				if err != nil {
 					fmt.Println("Error broadcasting chat message to recipient:", err)
 					client.Close()
-					delete(clients, client) // Remove the client from the map on error
+					delete(clients, client)
 				}
 			}
 		}

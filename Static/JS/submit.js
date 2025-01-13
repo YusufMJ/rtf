@@ -43,6 +43,7 @@ function loginSubmit(event){
           showHeader(true)
           navigateTo('/')
           document.getElementById("error_field_lg").innerText = ""
+          initializeWebSocket();
           
         }else{
           document.getElementById("error_field_lg").innerText = data.error_message

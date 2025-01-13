@@ -103,7 +103,7 @@ function loadOldMessages(receiver, chatMessagesDiv) {
 
 function scrollReset(top) {
   const chatContainer = document.querySelector(".chat-messages");
-  chatContainer.scrollTop = top ? -chatContainer.scrollHeight : chatContainer.scrollHeight;
+  chatContainer.scrollTop = top ? 1 : chatContainer.scrollHeight;
 };
 
 

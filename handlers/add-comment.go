@@ -22,6 +22,12 @@ func AddComment(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	username, err := database.GetUsernameFromSession(cook.Value)
+	if err != nil {
+		fmt.Println("error in grtting username for comment")
+		return
+	}
+
 	user_id := strconv.Itoa(uid)
 
 	var errorMsg strings.Builder
@@ -63,6 +69,17 @@ func AddComment(w http.ResponseWriter, r *http.Request) {
 		Success:      true,
 		ErrorMessage: "",
 	}
+
+	var msg Message
+	msg.Message = true
+	msg.Type = "comment"
+	msg.PostID = post_id
+	msg.Comment = database.Comment{
+		ID:          comment_id,
+		UserName:    username,
+		PostComment: post_comment,
+	}
+	broadcast <- msg
 
 	response.SendJSONToClient(w, responseMessage, http.StatusOK)
 }

@@ -137,7 +137,6 @@ async function viewContent(postId) {
 
     try {
         const commentsArray = await fetchCommentsById(postId);  
-        console.log("yjf",commentsArray);  
 
         if (commentsArray==null){
             commentsSection.innerText="no comments"
@@ -147,10 +146,7 @@ async function viewContent(postId) {
         }
         
         commentsArray.forEach(element => {
-            let comment = document.createElement('div');
-            comment.className = 'comment include-newlines';
-            comment.textContent = element.user_name+": "+element.post_comment;
-            commentsSection.appendChild(comment);
+            createAndAppendComment(element, commentsSection);
         });
     } catch (error) {
         // mainElement.innerHTML = 'comment not found';  
@@ -164,3 +160,15 @@ async function viewContent(postId) {
     contentArea.appendChild(commentsSection);
     mainElement.appendChild(contentArea);
 }
+
+function createAndAppendComment(element, destination) {
+    if (destination.innerText=="no comments"){
+        destination.innerText="";
+    }
+    let comment = document.createElement('div');
+    comment.className = 'comment include-newlines';
+    comment.textContent = `${element.user_name}: ${element.post_comment}`;
+    destination.appendChild(comment);
+}
+
+
