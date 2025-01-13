@@ -73,7 +73,6 @@ func mainHandler(w http.ResponseWriter, r *http.Request) {
 		_, err = database.GetAuthorFromSession(cook.Value)
 		if err != nil {
 			log.Println("Error in getting author", err)
-			return
 		}
 	}
 
@@ -87,6 +86,7 @@ func mainHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func sessionMiddleware(next http.HandlerFunc) http.HandlerFunc {
+
 	return func(w http.ResponseWriter, r *http.Request) {
 		fmt.Println("here")
 		cook, cookieFound := r.Cookie("session_id")

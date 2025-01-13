@@ -18,7 +18,7 @@ function login() {
                             <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password">
                         </div>
                     </div>
-                    <div class="secondary-color" id="error_field"></div>
+                    <div class="secondary-color" id="error_field_lg"></div>
                     <button type="submit" class="button">
                         <span></span>
                         <span></span>

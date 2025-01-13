@@ -3,8 +3,12 @@ let allposts = []
 async function homepage() {
     const allposts = await fetchPosts();
 
-    if (allposts === null) {
+    if (allposts === null || allposts === undefined) {
         displayPosts("You are not authorized, please login to view the posts", false);
+        showHeader(false);
+        return
+    } if (allposts.length === 0) {
+        displayPosts("No posts available.", false);
     } else {
         console.log(allposts);
         displayPosts(allposts, true);
@@ -19,6 +23,12 @@ async function fetchPosts() {
     }
 
     const posts = await response.json();
+
+
+    if (response.status === 200 && posts===null){
+        return [];
+    }
+
     console.log("pososo", posts)
     return posts;
 }

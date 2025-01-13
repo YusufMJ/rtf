@@ -45,5 +45,6 @@ function showHeader(isLoggedIn) {
             <a href="/signup" data-link class="links">Register</a>
         `;
     }
+    UpdateClickListeners();
 }
 

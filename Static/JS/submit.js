@@ -42,11 +42,15 @@ function loginSubmit(event){
         if (data.message){
           showHeader(true)
           navigateTo('/')
+          document.getElementById("error_field_lg").innerText = ""
+          
+        }else{
+          document.getElementById("error_field_lg").innerText = data.error_message
         }
-       console.log(data);
       })
       .catch(error => {
         console.error('Error:', error);
+        
       });
 }
 
