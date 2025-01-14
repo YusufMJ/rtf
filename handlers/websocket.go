@@ -90,7 +90,7 @@ func WebSocketHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	fmt.Println(username, "has connected")
 
-	broadcastOnlineUsers(username)
+	broadcastOnlineUsers()
 
 	for {
 		var msg Message
@@ -98,7 +98,7 @@ func WebSocketHandler(w http.ResponseWriter, r *http.Request) {
 		if err != nil {
 			fmt.Println("Error reading json:", err)
 			delete(clients, conn)
-			broadcastOnlineUsers(username)
+			broadcastOnlineUsers()
 			break
 		}
 
@@ -124,37 +124,46 @@ func HandleMessages() {
 	}
 }
 
-func broadcastOnlineUsers(user string) {
+func broadcastOnlineUsers() {
 
-	onlineUsers := make([]string, 0, len(clients))
-	CWUserList, NCWUserList := database.GetUserListsForUser(user)
-	for _, username := range clients {
-		for i := 0; i < len(CWUserList); i++ {
-			if CWUserList[i].Username == username {
-				CWUserList[i].Online = true
+	for client, username := range clients {
+
+		CWUserList, NCWUserList := database.GetUserListsForUser(username)
+
+		onlineUsers := make([]string, 0, len(clients))
+		for _, clientUsername := range clients {
+			for i := 0; i < len(CWUserList); i++ {
+				if CWUserList[i].Username == clientUsername {
+					CWUserList[i].Online = true
+				}
 			}
-		}
-		for i := 0; i < len(NCWUserList); i++ {
-			if NCWUserList[i].Username == username {
-				NCWUserList[i].Online = true
+			for i := 0; i < len(NCWUserList); i++ {
+				if NCWUserList[i].Username == clientUsername {
+					NCWUserList[i].Online = true
+				}
 			}
+
+			onlineUsers = append(onlineUsers, clientUsername)
 		}
-		onlineUsers = append(onlineUsers, username)
+
+		msg := Message{
+			Message:     true,
+			Type:        "onlineusers",
+			OnlineUsers: onlineUsers,
+			CWUserList:  CWUserList,
+			NCWUserList: NCWUserList,
+		}
+
+		muWrite.Lock()
+		err := client.WriteJSON(msg)
+		muWrite.Unlock()
+
+		if err != nil {
+			fmt.Println("Error broadcasting message:", err)
+			client.Close()
+			delete(clients, client)
+		}
 	}
-
-	fmt.Println("you are ", user)
-
-	fmt.Printf("CWUserList: %v\n", CWUserList)
-	fmt.Printf("NCWUserList: %v\n", NCWUserList)
-
-	msg := Message{
-		Message:     true,
-		Type:        "onlineusers",
-		OnlineUsers: onlineUsers,
-		CWUserList:  CWUserList,
-		NCWUserList: NCWUserList,
-	}
-	broadcast <- msg
 }
 
 type ChatMessage struct {
@@ -179,6 +188,7 @@ func HandleChatMessages() {
 				muWrite.Lock()
 				err := client.WriteJSON(msg)
 				muWrite.Unlock()
+				broadcastOnlineUsers()
 				if err != nil {
 					fmt.Println("Error broadcasting chat message to sender:", err)
 					client.Close()

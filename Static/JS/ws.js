@@ -55,7 +55,7 @@ function initializeWebSocket() {
     socket.onclose = function (event) {
         console.log('Disconnected from WebSocket server');
 
-        // setTimeout(initializeWebSocket, 5000); // Uncomment to enable auto-reconnect
+        // setTimeout(initializeWebSocket, 5000); 
     };
 }
 
@@ -74,23 +74,26 @@ function updateOnlineUsersList(users, users2) {
     const userListElement = document.getElementById('chatListContainer'); 
     userListElement.innerHTML = '';
 
-    users.forEach((username) => {
-        const userElement = createUserElement(username.username);
-        if (username.online) {
-            userElement.classList.add("online");
-            alert("User is online");
-        }
-        userListElement.appendChild(userElement);
-    });
+    if (Array.isArray(users)) {
+        users.forEach((username) => {
+            const userElement = createUserElement(username.username);
+            if (username.online) {
+                userElement.classList.add("online");
+            }
+            userListElement.appendChild(userElement);
+        });
+    }
 
-    users2.forEach((username) => {
-        const userElement = createUserElement(username.username);
-        if (username.online) {
-            userElement.classList.add("online");
-            alert("User is online");
-        }
-        userListElement.appendChild(userElement);
-    });
+    if (Array.isArray(users2)) {
+        users2.forEach((username) => {
+            const userElement = createUserElement(username.username);
+            if (username.online) {
+                userElement.classList.add("online");
+            }
+            userListElement.appendChild(userElement);
+        });
+    }
+    UpdateClickListeners();
 }
 
 function createUserElement(username) {
