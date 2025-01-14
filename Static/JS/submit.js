@@ -16,8 +16,9 @@ function registerSubmit(event){
           document.getElementById("error_field").innerText = data.error_message
           return
         }
-        document.getElementById("error_field").innerText = ""
+        document.getElementById("error_field").innerText = "";
         alert("registred!")
+        form.reset();
         console.log(data);
       })
       .catch(error => {
@@ -75,6 +76,7 @@ function postSubmit(event){
       }
       document.getElementById("error_field_cp").innerText = ""
       alert("post created!")
+      form.reset();
     })
     .catch(error => {
       console.error('Error:', error);
@@ -100,8 +102,14 @@ function commentSubmit(event){
         console.log(data)
         return
       }
-      document.getElementById("error_field_cp").innerText = ""
-      alert("comment added!")
+      document.getElementById("error_field_cp").innerText = "";
+
+      const commentInput = document.getElementById("post-comment");
+      if (commentInput) {
+        commentInput.value = "";
+      }
+
+      // alert("comment added!")
     })
     .catch(error => {
       console.error('Error:', error);

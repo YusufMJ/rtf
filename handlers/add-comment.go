@@ -24,7 +24,7 @@ func AddComment(w http.ResponseWriter, r *http.Request) {
 
 	username, err := database.GetUsernameFromSession(cook.Value)
 	if err != nil {
-		fmt.Println("error in grtting username for comment")
+		fmt.Println("error in getting username for comment")
 		return
 	}
 
