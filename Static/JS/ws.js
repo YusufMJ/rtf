@@ -20,7 +20,7 @@ function initializeWebSocket() {
 
             if (msg.type === 'onlineusers') {
                 console.log('Online users:', msg);
-                updateOnlineUsersList(msg.onlineusers); 
+                updateOnlineUsersList(msg["cw-user-list"], msg["ncw-user-list"]); 
                 return;
             }
 
@@ -70,12 +70,30 @@ function sendUpdatePostRequest(str) {
 
 initializeWebSocket();
 
-function updateOnlineUsersList(users) {
+function updateOnlineUsersList(users, users2) {
     const userListElement = document.getElementById('chatListContainer'); 
     userListElement.innerHTML = '';
 
-    
     users.forEach((username) => {
+        const userElement = createUserElement(username.username);
+        if (username.online) {
+            userElement.classList.add("online");
+            alert("User is online");
+        }
+        userListElement.appendChild(userElement);
+    });
+
+    users2.forEach((username) => {
+        const userElement = createUserElement(username.username);
+        if (username.online) {
+            userElement.classList.add("online");
+            alert("User is online");
+        }
+        userListElement.appendChild(userElement);
+    });
+}
+
+function createUserElement(username) {
     const userDiv = document.createElement("div");
   
     const userLink = document.createElement("a");
@@ -85,10 +103,7 @@ function updateOnlineUsersList(users) {
     userLink.textContent = username;
   
     userDiv.appendChild(userLink);
-  
-    chatListContainer.appendChild(userDiv);
-  });
-
+    return userDiv;
 }
 
 

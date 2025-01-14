@@ -34,3 +34,9 @@ type ChatMessageDB struct {
 	Sender         string    `json:"sender"`
 	Timestamp      time.Time `json:"timestamp"`
 }
+
+type User struct {
+	Username    string `json:"username"`
+	LastMessage string `json:"lastMessage,omitempty"`
+	Online      bool   `json:"online"`
+}

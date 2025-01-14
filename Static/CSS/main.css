@@ -607,6 +607,10 @@ body {
     text-shadow: 0 0 5px #FF69B4, 0 0 10px #FF69B4;
     color: #FF69B4;
 }
+.online {
+    text-shadow: 0 0 5px #00FF00, 0 0 10px #00FF00;
+    color: #00FF00;
+}
 
 .chat-container{
     /* padding: 0px 200px; */

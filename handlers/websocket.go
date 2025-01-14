@@ -26,6 +26,8 @@ type Message struct {
 	Comment     database.Comment `json:"comment,omitempty"`
 	Post        database.Post    `json:"post,omitempty"`
 	OnlineUsers []string         `json:"onlineusers,omitempty"`
+	CWUserList  []database.User  `json:"cw-user-list,omitempty"`
+	NCWUserList []database.User  `json:"ncw-user-list,omitempty"`
 }
 
 var upgrader = websocket.Upgrader{
@@ -86,9 +88,9 @@ func WebSocketHandler(w http.ResponseWriter, r *http.Request) {
 		fmt.Println("Error sending connection message:", err)
 		return
 	}
-	fmt.Println(username, " has connected")
+	fmt.Println(username, "has connected")
 
-	broadcastOnlineUsers()
+	broadcastOnlineUsers(username)
 
 	for {
 		var msg Message
@@ -96,7 +98,7 @@ func WebSocketHandler(w http.ResponseWriter, r *http.Request) {
 		if err != nil {
 			fmt.Println("Error reading json:", err)
 			delete(clients, conn)
-			broadcastOnlineUsers()
+			broadcastOnlineUsers(username)
 			break
 		}
 
@@ -122,15 +124,35 @@ func HandleMessages() {
 	}
 }
 
-func broadcastOnlineUsers() {
+func broadcastOnlineUsers(user string) {
+
 	onlineUsers := make([]string, 0, len(clients))
+	CWUserList, NCWUserList := database.GetUserListsForUser(user)
 	for _, username := range clients {
+		for i := 0; i < len(CWUserList); i++ {
+			if CWUserList[i].Username == username {
+				CWUserList[i].Online = true
+			}
+		}
+		for i := 0; i < len(NCWUserList); i++ {
+			if NCWUserList[i].Username == username {
+				NCWUserList[i].Online = true
+			}
+		}
 		onlineUsers = append(onlineUsers, username)
 	}
+
+	fmt.Println("you are ", user)
+
+	fmt.Printf("CWUserList: %v\n", CWUserList)
+	fmt.Printf("NCWUserList: %v\n", NCWUserList)
+
 	msg := Message{
 		Message:     true,
 		Type:        "onlineusers",
 		OnlineUsers: onlineUsers,
+		CWUserList:  CWUserList,
+		NCWUserList: NCWUserList,
 	}
 	broadcast <- msg
 }
