@@ -25,13 +25,15 @@ function initializeWebSocket() {
             }
 
             if (msg.type === 'chatMessage') {
-                console.log(msg)
-                console.log("hello")
                 const chatMessagesDiv = document.querySelector('.chat-messages'); 
-                if (chatMessagesDiv) { 
+                if (chatMessagesDiv && (window.location.pathname === '/chat/' + msg.sender || window.location.pathname === '/chat/' + msg.receiver)) { 
                     addChatMessage(msg, chatMessagesDiv, window.location.pathname.split('/').pop(), false);
                     scrollReset(false);
                 } else {
+                    if (msg.receiver != window.location.pathname.split('/').pop()) {
+                        alert("You have a new message from " + msg.sender);
+                        return;
+                    }
                     console.error('chatMessagesDiv not found'); 
                 }
                 return;
