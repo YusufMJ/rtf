@@ -39,6 +39,9 @@ func main() {
 	http.HandleFunc("/sendMessage", handlers.SessionMiddleware(handlers.SendMessageHandler))
 	http.HandleFunc("/loadOldMessages", handlers.SessionMiddleware(handlers.LoadOldMessagesHandler))
 
+	//chat helper
+	http.HandleFunc("/doesUserExist", handlers.SessionMiddleware(handlers.DoesUserExistHandler))
+
 	http.Handle("/Static/", http.StripPrefix("/Static/", http.FileServer(http.Dir("Static"))))
 	fmt.Println("listening on: http://localhost:2004")
 	err := http.ListenAndServe(":2004", nil)

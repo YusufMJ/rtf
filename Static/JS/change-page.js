@@ -19,7 +19,12 @@ const loadPage = async (url) => {
             viewContent(postId)
             break;
         case /^\/chat\/\w+$/.test(url): 
-            const recipentname = url.split('/').pop(); 
+            const recipentname = url.split('/').pop();
+            const response = await fetch('/doesUserExist?user=' + recipentname);
+            if (response.status===400){
+                document.querySelector('.page-content').innerHTML = '<h1>User not found</h1>';
+                break;
+            }
             viewChat(recipentname)
             break;
         case url === `/signup`:
@@ -29,6 +34,6 @@ const loadPage = async (url) => {
             logout();
             break;
         default:
-            document.body.innerHTML = '<h1>404 Not Found</h1>';
+            document.querySelector('.page-content').innerHTML = '<h1>404 Not Found</h1>';
     }
 };

@@ -41,7 +41,7 @@ function viewChat(usernameToBeChattedWith) {
                 document.getElementById('chatMessage').value = ''; 
             }
             if (response.status === 400) {
-                alert('You cannot send an empty message');
+                alert('error sending message');
             }
         });
     };
