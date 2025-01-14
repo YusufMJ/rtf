@@ -26,7 +26,7 @@ func RegisterHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if !validation.IsValidName(firstname) || !validation.IsValidName(lastname) {
-		errorMsg.WriteString("First name must 3-50 characters, only letters are allowed\n")
+		errorMsg.WriteString("First and last name must 3-50 characters, only letters are allowed\n")
 	}
 
 	if !validation.IsValidEmail(email) {

@@ -38,7 +38,10 @@ function viewChat(usernameToBeChattedWith) {
             })
         }).then(response => {
             if (response.ok) {
-                document.getElementById('chatMessage').value = ''; // Clear the input field
+                document.getElementById('chatMessage').value = ''; 
+            }
+            if (response.status === 400) {
+                alert('You cannot send an empty message');
             }
         });
     };

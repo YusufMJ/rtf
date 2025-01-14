@@ -7,6 +7,7 @@ import (
 	"net/http"
 
 	"rtf/database"
+	"rtf/validation"
 )
 
 func SendMessageHandler(w http.ResponseWriter, r *http.Request) {
@@ -25,6 +26,20 @@ func SendMessageHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	msg.Sender = username
 	msg.Message = true
+
+	if database.UniqueNickname(msg.Receiver) {
+		http.Error(w, "Receiver does not exist", http.StatusBadRequest)
+		return
+	}
+	if msg.Sender == msg.Receiver {
+		http.Error(w, "Cannot send message to yourself", http.StatusBadRequest)
+		return
+	}
+
+	if !validation.IsValidMessage(msg.MessageContent) {
+		http.Error(w, "only 1-20 characters, only letters, numbers and space are valid", http.StatusBadRequest)
+		return
+	}
 
 	timestamp, err := database.InsertMessage(msg.Sender, msg.Receiver, msg.MessageContent)
 	if err != nil {

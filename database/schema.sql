@@ -60,5 +60,8 @@ CREATE TABLE IF NOT EXISTS messages (
 		sender TEXT NOT NULL,
 		receiver TEXT NOT NULL,
 		message TEXT NOT NULL,
-		timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
+		timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY ("sender") REFERENCES users("nick") ON DELETE CASCADE,
+        FOREIGN KEY ("receiver") REFERENCES users("nick") ON DELETE CASCADE
 )
+
