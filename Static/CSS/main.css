@@ -25,6 +25,7 @@ body {
     overflow: hidden;
     overflow-wrap: break-word;
     font-family: 'Courier New', Courier, monospace;
+    min-height: 100vh;
 }
 
 header {
@@ -53,6 +54,7 @@ header {
 
 main {
     display: flex;
+    min-height: 90vh;
 }
 
 footer {
@@ -116,6 +118,7 @@ header a.links:hover::before {
     -ms-overflow-style: none; 
     scrollbar-width: none; 
     overflow-y: scroll;
+    padding: 20px;
 }
 
 .post {
@@ -670,3 +673,13 @@ body {
     padding: 5px;
     border-radius: 10px;
 }
+
+
+#error_field_cp {
+    color: rgb(255, 255, 255);
+}
+
+textarea {
+    resize: none;
+  }
+  
