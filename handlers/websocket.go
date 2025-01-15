@@ -47,18 +47,17 @@ func WebSocketHandler(w http.ResponseWriter, r *http.Request) {
 	cook, cookieFound := r.Cookie("session_id")
 	if cookieFound != nil {
 		OverWriteCookieValue(w, r, uuid.Nil)
-		http.Redirect(w, r, "/", http.StatusSeeOther)
-		return
-	}
-	if cook.Value == "" {
-		http.Redirect(w, r, "/", http.StatusSeeOther)
-		return
-	}
-	activeSession, errForSes := database.SessionExists(cook.Value)
-	if !activeSession || errForSes != nil {
-		OverWriteCookieValue(w, r, uuid.Nil)
-		http.Redirect(w, r, "/", http.StatusSeeOther)
-		return
+	} else {
+		// no true session exists
+		activeSession, errForSes := database.SessionExists(cook.Value)
+		if !activeSession || errForSes != nil {
+			OverWriteCookieValue(w, r, uuid.Nil)
+		}
+		var err error
+		_, err = database.GetAuthorFromSession(cook.Value)
+		if err != nil {
+			log.Println("Error in getting author", err)
+		}
 	}
 
 	username, err := database.GetUsernameFromSession(cook.Value)

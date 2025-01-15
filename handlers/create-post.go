@@ -11,8 +11,8 @@ import (
 )
 
 func CreatePostHandler(w http.ResponseWriter, r *http.Request) {
-	post_title := r.FormValue("post-title")
-	post_content := r.FormValue("post-content")
+	post_title := strings.TrimSpace(r.FormValue("post-title"))
+	post_content := strings.TrimSpace(r.FormValue("post-content"))
 	post_category := r.Form["category"]
 
 	var errorMsg strings.Builder

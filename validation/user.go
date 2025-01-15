@@ -57,7 +57,7 @@ func IsValidAge(age string) bool {
 }
 
 func IsValidGender(gender string) bool {
-	return gender == "male" || gender == "female" || gender == "other"
+	return gender == "male" || gender == "female"
 }
 
 func IsValidPassword(password string) bool {

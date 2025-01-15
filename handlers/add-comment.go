@@ -8,11 +8,12 @@ import (
 
 	"rtf/database"
 	"rtf/response"
+	"rtf/validation"
 )
 
 func AddComment(w http.ResponseWriter, r *http.Request) {
 	post_id := r.FormValue("post-id")
-	post_comment := r.FormValue("post-comment")
+	post_comment := strings.TrimSpace(r.FormValue("post-comment"))
 
 	cook, _ := r.Cookie("session_id")
 
@@ -32,13 +33,9 @@ func AddComment(w http.ResponseWriter, r *http.Request) {
 
 	var errorMsg strings.Builder
 
-	// if !validation.IsValidPostTitle(post_id) {
-	// 	errorMsg.WriteString("Post title must be 1-20 characters (only letters, numbers, spaces, and punctuation are valid) and cannot be only whitespace\n")
-	// }
-
-	// if !validation.IsValidPostContent(post_comment) {
-	// 	errorMsg.WriteString("Post content must be 1-500 characters and cannot be only whitespace\n")
-	// }
+	if !validation.IsValidPostContent(post_comment) {
+		errorMsg.WriteString("Post comment must be 1-500 characters and cannot be only whitespace\n")
+	}
 
 	if errorMsg.Len() > 0 {
 		responseMessage := response.CreatePost{

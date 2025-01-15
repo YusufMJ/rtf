@@ -1,11 +1,11 @@
 package validation
 
 // 1-20 characters, only letters, numbers and space are valid
-func IsValidMessage(nickname string) bool {
-	if len(nickname) < 1 || len(nickname) > 20 {
+func IsValidMessage(message string) bool {
+	if len(message) < 1 || len(message) > 20 {
 		return false
 	}
-	for _, char := range nickname {
+	for _, char := range message {
 		if char >= 'a' && char <= 'z' {
 			continue
 		}

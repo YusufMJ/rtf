@@ -11,6 +11,7 @@ async function logout() {
             showHeader(false);
             navigateTo('/');
             UpdateClickListeners();
+            updateOnlineUsersList()
         } else {
             console.error('Logout failed');
         }

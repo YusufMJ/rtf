@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"strings"
 
 	"rtf/database"
 	"rtf/validation"
@@ -26,6 +27,7 @@ func SendMessageHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	msg.Sender = username
 	msg.Message = true
+	msg.MessageContent = strings.TrimSpace(msg.MessageContent)
 
 	if database.UniqueNickname(msg.Receiver) {
 		http.Error(w, "Receiver does not exist", http.StatusBadRequest)

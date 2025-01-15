@@ -16,8 +16,6 @@ func init() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	// createUserTable()
-	// createPostTable()
 	err = loadSchema("database/schema.sql")
 	if err != nil {
 		log.Fatal(err)

@@ -38,7 +38,7 @@ func RegisterHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if !validation.IsValidGender(gender) {
-		errorMsg.WriteString("Gender must be 'male', 'female', or 'other'\n")
+		errorMsg.WriteString("Gender must be 'male' or 'female'\n")
 	}
 
 	if password != confirmpassword {
