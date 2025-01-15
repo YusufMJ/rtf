@@ -15,7 +15,7 @@ function registerSubmit(event){
           return
         }
         document.getElementById("error_field").innerText = "";
-        alert("registred!")
+        // alert("registred!")
         form.reset();
         console.log(data);
       })
