@@ -40,6 +40,11 @@ func SendMessageHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "only 1-20 characters, only letters, numbers and space are valid", http.StatusBadRequest)
 		return
 	}
+	//if user is offline return error
+	if !IsOnline(msg.Receiver) {
+		http.Error(w, "User is offline", http.StatusBadRequest)
+		return
+	}
 
 	timestamp, err := database.InsertMessage(msg.Sender, msg.Receiver, msg.MessageContent)
 	if err != nil {

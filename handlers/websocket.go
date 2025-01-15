@@ -211,3 +211,12 @@ func HandleChatMessages() {
 		}
 	}
 }
+
+func IsOnline(username string) bool {
+	for _, user := range clients {
+		if user == username {
+			return true
+		}
+	}
+	return false
+}

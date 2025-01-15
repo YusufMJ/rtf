@@ -1,17 +1,15 @@
 function registerSubmit(event){
     event.preventDefault(); 
-    // Capture the form data
+
     const form = document.getElementById('register-form');
     const formData = new FormData(form);
   
-    // Send the form data using fetch
     fetch('/register', {
       method: 'POST',
       body: formData,
     })
-      .then(response => response.json()) // Assuming the response is JSON
+      .then(response => response.json()) 
       .then(data => {
-        // Handle the response data
         if (!data.success){
           document.getElementById("error_field").innerText = data.error_message
           return
@@ -28,18 +26,15 @@ function registerSubmit(event){
 
 function loginSubmit(event){
     event.preventDefault(); 
-    // Capture the form data
     const form = document.getElementById('login-form');
     const formData = new FormData(form);
   
-    // Send the form data using fetch
     fetch('/login', {
       method: 'POST',
       body: formData,
     })
-      .then(response => response.json()) // Assuming the response is JSON
+      .then(response => response.json())
       .then(data => {
-        // Handle the response data
         if (data.message){
           showHeader(true)
           navigateTo('/')
@@ -58,25 +53,23 @@ function loginSubmit(event){
 
 function postSubmit(event){
   event.preventDefault(); 
-  // Capture the form data
   const form = document.getElementById('post-form');
   const formData = new FormData(form);
 
-  // Send the form data using fetch
   fetch('/createpost', {
     method: 'POST',
     body: formData,
   })
-    .then(response => response.json()) // Assuming the response is JSON
+    .then(response => response.json()) 
     .then(data => {
-      // Handle the response data
       if (!data.success){
         document.getElementById("error_field_cp").innerText = data.error_message
         return
       }
-      document.getElementById("error_field_cp").innerText = ""
-      alert("post created!")
+      document.getElementById("error_field_cp").innerText = "post created!"
+      // alert("post created!")
       form.reset();
+      checkboxReset();
     })
     .catch(error => {
       console.error('Error:', error);
@@ -85,18 +78,15 @@ function postSubmit(event){
 
 function commentSubmit(event){
   event.preventDefault(); 
-  // Capture the form data
   const form = document.getElementById('comment_form');
   const formData = new FormData(form);
 
-  // Send the form data using fetch
   fetch('/addcomment', {
     method: 'POST',
     body: formData,
   })
-    .then(response => response.json()) // Assuming the response is JSON
+    .then(response => response.json()) 
     .then(data => {
-      // Handle the response data
       if (!data.success){
         document.getElementById("error_field_cp").innerText = data.error_message
         console.log(data)
@@ -108,10 +98,14 @@ function commentSubmit(event){
       if (commentInput) {
         commentInput.value = "";
       }
-
-      // alert("comment added!")
     })
     .catch(error => {
       console.error('Error:', error);
     });
+}
+
+function checkboxReset(){
+  document.querySelectorAll('.checkbox-label').forEach(checkbox => {
+    checkbox.classList.remove('checked')
+  });
 }

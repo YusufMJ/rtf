@@ -67,6 +67,7 @@ async function createPost() {
             let catName = document.createElement('label');
             catName.innerText = cat.post_category;
             catName.setAttribute('for', catElement.id);
+            catName.classList.add('checkbox-label');
 
             catName.addEventListener('click', () => {
                 // catElement.checked = !catElement.checked;

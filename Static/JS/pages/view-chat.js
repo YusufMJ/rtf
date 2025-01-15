@@ -39,9 +39,14 @@ function viewChat(usernameToBeChattedWith) {
         }).then(response => {
             if (response.ok) {
                 document.getElementById('chatMessage').value = ''; 
+                return;
             }
             if (response.status === 400) {
-                alert('error sending message');
+                return response.text();
+            }
+        }).then(errorText => {
+            if (errorText) {
+                alert('Error sending message: ' + errorText);
             }
         });
     };

@@ -75,6 +75,7 @@ function UpdateClickListeners() {
     document.querySelectorAll('a[data-link]').forEach(link => {
         link.addEventListener('click', handleLinkClick);
     });
+    updateHoverEffect();
 }
 
 function handleLinkClick(e) {
