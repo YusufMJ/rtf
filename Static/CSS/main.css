@@ -675,7 +675,7 @@ body {
 }
 
 
-#error_field_cp {
+#error_field_cp, #error_field, #error_field_lg {
     color: rgb(255, 255, 255);
 }
 

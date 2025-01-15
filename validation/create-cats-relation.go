@@ -26,7 +26,6 @@ func IsValidCategories(cats []string) bool {
 			}
 		}
 		if !found {
-			fmt.Printf("Category '%s' does not exist in the database.\n", cat)
 			return false
 		}
 	}

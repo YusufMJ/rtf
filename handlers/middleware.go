@@ -2,7 +2,6 @@ package handlers
 
 import (
 	"context"
-	"fmt"
 	"html/template"
 	"log"
 	"net/http"
@@ -18,9 +17,7 @@ func SessionMiddleware(next http.HandlerFunc) http.HandlerFunc {
 		var author int
 
 		// Check if session cookie exists
-		fmt.Println(cook.Value)
 		if cookieFound != nil || cook.Value == "" {
-			fmt.Println("1", cookieFound != nil, cook.Value)
 			ErrorPage(w, r, http.StatusUnauthorized)
 			OverWriteCookieValue(w, r, uuid.Nil)
 			return
@@ -29,7 +26,6 @@ func SessionMiddleware(next http.HandlerFunc) http.HandlerFunc {
 		// Check if session is valid
 		activeSession, err := database.SessionExists(cook.Value)
 		if !activeSession || err != nil {
-			fmt.Println("2")
 			OverWriteCookieValue(w, r, uuid.Nil)
 			ErrorPage(w, r, http.StatusUnauthorized)
 			return
@@ -38,7 +34,6 @@ func SessionMiddleware(next http.HandlerFunc) http.HandlerFunc {
 		// Get author from session if session exists
 		author, err = database.GetAuthorFromSession(cook.Value)
 		if err != nil {
-			fmt.Println("3")
 			OverWriteCookieValue(w, r, uuid.Nil)
 			log.Println("Error getting author", err)
 			ErrorPage(w, r, http.StatusInternalServerError)

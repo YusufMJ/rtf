@@ -58,6 +58,5 @@ func SendMessageHandler(w http.ResponseWriter, r *http.Request) {
 
 	chatBroadcast <- msg
 
-	fmt.Printf("Received message from %s to %s: %s\n", msg.Sender, msg.Receiver, msg.MessageContent)
 	w.WriteHeader(http.StatusOK)
 }

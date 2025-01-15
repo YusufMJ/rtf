@@ -1,6 +1,6 @@
 package database
 
-import "fmt"
+import "log"
 
 func GetMessagesAfterId(sender, receiver, lastMessageId string, limit int) ([]ChatMessageDB, error) {
 	query := `
@@ -12,7 +12,7 @@ func GetMessagesAfterId(sender, receiver, lastMessageId string, limit int) ([]Ch
 		LIMIT ?`
 	rows, err := DB.Query(query, sender, receiver, receiver, sender, lastMessageId, lastMessageId, limit)
 	if err != nil {
-		fmt.Printf("err: %v\n", err)
+		log.Printf("err: %v\n", err)
 		return nil, err
 	}
 	defer rows.Close()
