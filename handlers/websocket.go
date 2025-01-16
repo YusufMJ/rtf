@@ -4,31 +4,12 @@ import (
 	"fmt"
 	"log"
 	"net/http"
-	"sync"
-	"time"
 
 	"rtf/database"
 
 	"github.com/gofrs/uuid"
 	"github.com/gorilla/websocket"
 )
-
-var (
-	clients   = make(map[*websocket.Conn]string)
-	broadcast = make(chan Message)
-	mu        sync.Mutex
-)
-
-type Message struct {
-	Message     bool             `json:"message"`
-	Type        string           `json:"type"`
-	PostID      string           `json:"postid,omitempty"`
-	Comment     database.Comment `json:"comment,omitempty"`
-	Post        database.Post    `json:"post,omitempty"`
-	OnlineUsers []string         `json:"onlineusers,omitempty"`
-	CWUserList  []database.User  `json:"cw-user-list,omitempty"`
-	NCWUserList []database.User  `json:"ncw-user-list,omitempty"`
-}
 
 var upgrader = websocket.Upgrader{
 	CheckOrigin: func(r *http.Request) bool {
@@ -165,20 +146,6 @@ func broadcastOnlineUsers() {
 	}
 }
 
-type ChatMessage struct {
-	Message        bool      `json:"message"`
-	MessageContent string    `json:"messageContent"`
-	Type           string    `json:"type"`
-	Receiver       string    `json:"receiver"`
-	Sender         string    `json:"sender"`
-	Timestamp      time.Time `json:"timestamp"` // Add Timestamp field
-}
-
-var (
-	muWrite       sync.Mutex
-	chatBroadcast = make(chan database.ChatMessageDB)
-)
-
 func HandleChatMessages() {
 	for {
 		msg := <-chatBroadcast
@@ -211,11 +178,20 @@ func HandleChatMessages() {
 	}
 }
 
-func IsOnline(username string) bool {
-	for _, user := range clients {
-		if user == username {
-			return true
+func HandleTypingInProgress() {
+	for {
+		msg := <-typingBroadcast
+		for client, username := range clients {
+			if username == msg.Receiver {
+				muWrite.Lock()
+				err := client.WriteJSON(msg)
+				muWrite.Unlock()
+				if err != nil {
+					fmt.Println("Error broadcasting typing message to recipient:", err)
+					client.Close()
+					delete(clients, client)
+				}
+			}
 		}
 	}
-	return false
 }

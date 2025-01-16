@@ -740,3 +740,26 @@ textarea {
 .chat-button:active {
     background-color: #333;
 }
+
+.typing-indicator {
+    color: #fff;
+    animation: typing-animation 1.5s infinite;
+}
+
+@keyframes typing-animation {
+    0% {
+        color: #fff;
+    }
+    25% {
+        color: #aaa;
+    }
+    50% {
+        color: #777;
+    }
+    75% {
+        color: #aaa;
+    }
+    100% {
+        color: #fff;
+    }
+}

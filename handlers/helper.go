@@ -53,3 +53,12 @@ func DoesUserExistHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	response.SendJSONToClient(w, responseMessage, status)
 }
+
+func IsOnline(username string) bool {
+	for _, user := range clients {
+		if user == username {
+			return true
+		}
+	}
+	return false
+}

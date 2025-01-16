@@ -34,10 +34,12 @@ func main() {
 	http.HandleFunc("/ws", handlers.WebSocketHandler)
 	go handlers.HandleMessages()
 	go handlers.HandleChatMessages()
+	go handlers.HandleTypingInProgress()
 
 	// chat
 	http.HandleFunc("/sendMessage", handlers.SessionMiddleware(handlers.SendMessageHandler))
 	http.HandleFunc("/loadOldMessages", handlers.SessionMiddleware(handlers.LoadOldMessagesHandler))
+	http.HandleFunc("/typingInProgress", handlers.SessionMiddleware(handlers.TypingInProgressHandler))
 
 	//chat helper
 	http.HandleFunc("/doesUserExist", handlers.SessionMiddleware(handlers.DoesUserExistHandler))

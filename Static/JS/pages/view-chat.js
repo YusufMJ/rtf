@@ -57,7 +57,11 @@ function viewChat(usernameToBeChattedWith) {
     </div>
 `;
 
+
+
     chatContainer.appendChild(chatForm); 
+
+    initializeTypingHandler(usernameToBeChattedWith);
 
     chatMessagesDiv.addEventListener('scroll', throttle(function() {
         if (chatMessagesDiv.scrollTop === 0 && !isLoadingMessages) {
@@ -90,7 +94,6 @@ function throttle(func, limit) {
 }
 
 function loadOldMessages(receiver, chatMessagesDiv) {
-    // Get the ID of the last message displayed
     const lastMessageDiv = chatMessagesDiv.firstChild;
     console.log(lastMessageDiv)
     const lastMessageId = lastMessageDiv ? lastMessageDiv.dataset.messageId : ''; 

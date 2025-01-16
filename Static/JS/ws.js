@@ -40,6 +40,19 @@ function initializeWebSocket() {
                 return;
             }
 
+            if (msg.type === 'typing') {
+                console.log('Typing:', msg);
+                const typingUser = document.getElementById(msg.sender);
+                if (typingUser) {
+                    if (msg['is-typing']) {
+                        typingUser.classList.add('typing-indicator');
+                    } else {
+                        typingUser.classList.remove('typing-indicator');
+                    }
+                }
+                return;
+            }
+
             if ((window.location.pathname === '/') && (msg.type == 'post')) {
                 setTimeout(function () {
                     createAndAppendPost(msg.post, document.querySelector('.posts-container'));
@@ -107,6 +120,7 @@ function createUserElement(username) {
     userLink.dataset.link = "";
     userLink.className = "links userlist";
     userLink.textContent = username;
+    userLink.id = username;
   
     userDiv.appendChild(userLink);
     return userDiv;
