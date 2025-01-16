@@ -39,7 +39,7 @@ func SendMessageHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if !validation.IsValidMessage(msg.MessageContent) {
-		http.Error(w, "only 1-20 characters, only letters, numbers and space are valid", http.StatusBadRequest)
+		http.Error(w, "only 1-50 characters, only letters, numbers and space are valid", http.StatusBadRequest)
 		return
 	}
 	//if user is offline return error

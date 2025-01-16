@@ -743,23 +743,37 @@ textarea {
 
 .typing-indicator {
     color: #fff;
-    animation: typing-animation 1.5s infinite;
+    animation: typing-animation 3s infinite;
 }
 
 @keyframes typing-animation {
     0% {
-        color: #fff;
+        color: #ff0000; /* Red */
+        text-shadow: 0 0 5px #ff0000, 0 0 10px #ff0000, 0 0 15px #ff0000;
     }
-    25% {
-        color: #aaa;
+    16% {
+        color: #ffa500; /* Orange */
+        text-shadow: 0 0 5px #ffa500, 0 0 10px #ffa500, 0 0 15px #ffa500;
+    }
+    33% {
+        color: #ffff00; /* Yellow */
+        text-shadow: 0 0 5px #ffff00, 0 0 10px #ffff00, 0 0 15px #ffff00;
     }
     50% {
-        color: #777;
+        color: #00ff00; /* Green */
+        text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00, 0 0 15px #00ff00;
     }
-    75% {
-        color: #aaa;
+    66% {
+        color: #0000ff; /* Blue */
+        text-shadow: 0 0 5px #0000ff, 0 0 10px #0000ff, 0 0 15px #0000ff;
+    }
+    83% {
+        color: #4b0082; /* Indigo */
+        text-shadow: 0 0 5px #4b0082, 0 0 10px #4b0082, 0 0 15px #4b0082;
     }
     100% {
-        color: #fff;
+        color: #ee82ee; /* Violet */
+        text-shadow: 0 0 5px #ee82ee, 0 0 10px #ee82ee, 0 0 15px #ee82ee;
     }
 }
+

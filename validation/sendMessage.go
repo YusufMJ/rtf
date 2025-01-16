@@ -1,8 +1,8 @@
 package validation
 
-// 1-20 characters, only letters, numbers and space are valid
+// 1-50 characters, only letters, numbers and space are valid
 func IsValidMessage(message string) bool {
-	if len(message) < 1 || len(message) > 20 {
+	if len(message) < 1 || len(message) > 50 {
 		return false
 	}
 	for _, char := range message {

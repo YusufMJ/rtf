@@ -41,7 +41,6 @@ function initializeWebSocket() {
             }
 
             if (msg.type === 'typing') {
-                console.log('Typing:', msg);
                 const typingUser = document.getElementById(msg.sender);
                 if (typingUser) {
                     if (msg['is-typing']) {
