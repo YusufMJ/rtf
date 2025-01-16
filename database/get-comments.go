@@ -22,7 +22,7 @@ func GetComments(post_id string) ([]Comment, error) {
 	var comments []Comment
 	for rows.Next() {
 		var comment Comment
-		if err := rows.Scan(&comment.ID, &comment.PostComment, &comment.UserName); err != nil {
+		if err := rows.Scan(&comment.ID, &comment.PostComment, &comment.UserName, &comment.CreatedAt); err != nil {
 			return nil, err
 		}
 		comments = append(comments, comment)

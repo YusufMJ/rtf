@@ -10,12 +10,12 @@ import (
 )
 
 func RegisterHandler(w http.ResponseWriter, r *http.Request) {
-	nickname := r.FormValue("nick-name")
-	firstname := r.FormValue("first-name")
+	nickname := strings.ToLower(strings.TrimSpace(r.FormValue("nick-name")))
+	firstname := strings.ToLower(strings.TrimSpace(r.FormValue("first-name")))
 	password := r.FormValue("password")
 	confirmpassword := r.FormValue("confirm-password")
-	lastname := r.FormValue("last-name")
-	email := r.FormValue("email")
+	lastname := strings.ToLower(strings.TrimSpace(r.FormValue("last-name")))
+	email := strings.ToLower(strings.TrimSpace(r.FormValue("email")))
 	age := r.FormValue("age")
 	gender := r.FormValue("gender")
 

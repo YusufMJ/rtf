@@ -9,7 +9,7 @@ import (
 )
 
 func LoginHandler(w http.ResponseWriter, r *http.Request) {
-	nickname := r.FormValue("nick-name")
+	nickname := strings.ToLower(strings.TrimSpace(r.FormValue("nick-name")))
 	password := r.FormValue("password")
 	var errorMsg strings.Builder
 

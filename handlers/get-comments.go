@@ -2,6 +2,7 @@ package handlers
 
 import (
 	"encoding/json"
+	"fmt"
 	"net/http"
 
 	"rtf/database"
@@ -11,12 +12,8 @@ func GetComments(w http.ResponseWriter, r *http.Request) {
 	id := r.URL.Query().Get("post_id")
 
 	comment, err := database.GetComments(id)
-
-	// if len(comment.PostComment) == 0 {
-	// 	http.Error(w, "post not found", http.StatusBadRequest)
-	// 	return
-	// }
 	if err != nil {
+		fmt.Printf("err: %v\n", err)
 		http.Error(w, "Failed to fetch comment", http.StatusInternalServerError)
 		return
 	}
