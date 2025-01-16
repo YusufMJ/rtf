@@ -51,8 +51,6 @@ func AddComment(w http.ResponseWriter, r *http.Request) {
 		errorMsg.WriteString(err.Error() + "\n")
 	}
 
-	fmt.Printf("comment_id: %v\n", comment_id)
-
 	if errorMsg.Len() > 0 {
 		responseMessage := response.CreatePost{
 			Success:      false,

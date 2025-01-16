@@ -31,7 +31,8 @@ function initializeWebSocket() {
                     scrollReset(false);
                 } else {
                     if (msg.receiver != window.location.pathname.split('/').pop()) {
-                        alert("You have a new message from " + msg.sender);
+                        // alert("You have a new message from " + msg.sender);
+                        notification(msg.sender);
                         return;
                     }
                     console.error('chatMessagesDiv not found'); 

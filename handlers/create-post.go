@@ -68,6 +68,7 @@ func CreatePostHandler(w http.ResponseWriter, r *http.Request) {
 
 	responseMessage := response.CreatePost{
 		Success:      true,
+		PostId:       post_id,
 		ErrorMessage: "",
 	}
 

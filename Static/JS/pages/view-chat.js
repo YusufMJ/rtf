@@ -51,9 +51,12 @@ function viewChat(usernameToBeChattedWith) {
         });
     };
     chatForm.innerHTML = `
-        <input type="text" id="chatMessage" placeholder="Type a message...">
-        <button type="submit">Send</button>
-    `;
+    <div class="chat-input-container">
+        <input type="text" id="chatMessage" placeholder="Type a message..." class="chat-input">
+        <button type="submit" class="chat-button">Send</button>
+    </div>
+`;
+
     chatContainer.appendChild(chatForm); 
 
     chatMessagesDiv.addEventListener('scroll', throttle(function() {

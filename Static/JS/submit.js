@@ -68,8 +68,12 @@ function postSubmit(event){
       }
       document.getElementById("error_field_cp").innerText = "post created!"
       // alert("post created!")
-      form.reset();
-      checkboxReset();
+      console.log(data);
+      navigateTo('/post/'+data.post_id)
+      UpdateClickListeners();
+      updateHoverEffect();
+      // form.reset();
+      // checkboxReset();
     })
     .catch(error => {
       console.error('Error:', error);

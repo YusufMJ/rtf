@@ -9,7 +9,7 @@ async function logout() {
 
         if (response.ok) {
             showHeader(false);
-            navigateTo('/');
+            navigateTo('/signin');
             UpdateClickListeners();
             updateOnlineUsersList()
         } else {
