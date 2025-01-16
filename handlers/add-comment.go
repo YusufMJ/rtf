@@ -46,7 +46,7 @@ func AddComment(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	comment_id, err := database.InsertComment(post_id, post_comment, user_id)
+	comment_id, timestamp, err := database.InsertComment(post_id, post_comment, user_id)
 	if err != nil {
 		errorMsg.WriteString(err.Error() + "\n")
 	}
@@ -75,6 +75,7 @@ func AddComment(w http.ResponseWriter, r *http.Request) {
 		ID:          comment_id,
 		UserName:    username,
 		PostComment: post_comment,
+		CreatedAt:   timestamp,
 	}
 	broadcast <- msg
 

@@ -3,8 +3,9 @@ package database
 func GetComments(post_id string) ([]Comment, error) {
 	rows, err := DB.Query(`SELECT 
 			comments.id, 
-			comments.post_comment, 
-			users.nick 
+			comments.post_comment,
+			users.nick,
+			comments.created_at
 		FROM 
 			comments 
 		JOIN 

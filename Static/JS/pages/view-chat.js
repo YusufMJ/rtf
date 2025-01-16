@@ -121,6 +121,10 @@ function addChatMessage(msg, chatMessagesDiv, receiver, prepend) {
     messageDiv.textContent = `${msg.messageContent}`;
     messageDiv.className = 'chat-message';
 
+    const createdDate = new Date(msg.timestamp);
+    const options = { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+    messageDiv.title = `Sent at: ${createdDate.toLocaleString('en-US', options)} by ${msg.sender}`; 
+
     if (msg.receiver === receiver) {
         messageDiv.style.alignSelf = "end";
         messageDiv.style.backgroundColor = "rgb(255 241 252 / 80%)";

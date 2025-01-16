@@ -23,6 +23,7 @@ type Comment struct {
 	ID          int    `json:"id"`
 	PostComment string `json:"post_comment"`
 	UserName    string `json:"user_name"`
+	CreatedAt   string `json:"created_at"`
 }
 
 type ChatMessageDB struct {

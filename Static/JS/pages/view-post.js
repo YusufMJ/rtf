@@ -165,9 +165,17 @@ function createAndAppendComment(element, destination) {
     if (destination.innerText=="no comments"){
         destination.innerText="";
     }
+
+
+    console.log(element);
+
     let comment = document.createElement('div');
     comment.className = 'comment include-newlines';
     comment.textContent = `${element.user_name}: ${element.post_comment}`;
+
+    const createdDate = new Date(element.created_at);
+    const options = { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+    comment.title = 'Commented on ' + createdDate.toLocaleString('en-US', options);
     destination.appendChild(comment);
 }
 

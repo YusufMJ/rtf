@@ -14,7 +14,7 @@ function registerSubmit(event){
           document.getElementById("error_field").innerText = data.error_message
           return
         }
-        document.getElementById("error_field").innerText = "";
+        document.getElementById("error_field").innerText = "regisered!";
         // alert("registred!")
         form.reset();
         console.log(data);
