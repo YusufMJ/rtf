@@ -38,6 +38,7 @@ function viewChat(usernameToBeChattedWith) {
             })
         }).then(response => {
             if (response.ok) {
+                reses();
                 document.getElementById('chatMessage').value = ''; 
                 return;
             }
@@ -61,7 +62,8 @@ function viewChat(usernameToBeChattedWith) {
 
     chatContainer.appendChild(chatForm); 
 
-    initializeTypingHandler(usernameToBeChattedWith);
+    let reses = initializeTypingHandler(usernameToBeChattedWith);
+    
 
     chatMessagesDiv.addEventListener('scroll', throttle(function() {
         if (chatMessagesDiv.scrollTop === 0 && !isLoadingMessages) {

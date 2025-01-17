@@ -21,6 +21,12 @@ function initializeTypingHandler(receiverId) {
         }, 1000);
     });
 
+    function resetTimingTypingStatus() {
+        sendTypingStatus(false, receiver);
+        isTyping = false;
+        clearTimeout(typingTimeout);
+    };
+
     function sendTypingStatus(typing, receiver) {
         const typingMessage = {
             message: true,
@@ -45,4 +51,6 @@ function initializeTypingHandler(receiverId) {
             console.error("Error sending typing status:", error);
         });
     }
+
+    return resetTimingTypingStatus;
 }
