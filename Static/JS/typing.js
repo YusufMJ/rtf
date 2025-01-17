@@ -4,22 +4,27 @@ function initializeTypingHandler(receiverId) {
     let typingTimeout;
     let isTyping = false;
 
-    chatMessageInput.addEventListener("keydown", () => {
+    chatMessageInput.addEventListener("keydown", (event) => {
+        if (event.key === "Tab") return;
+    
         if (!isTyping) {
             sendTypingStatus(true, receiver);
             isTyping = true;
         }
-
+    
         clearTimeout(typingTimeout);
     });
-
-    chatMessageInput.addEventListener("keyup", () => {
+    
+    chatMessageInput.addEventListener("keyup", (event) => {
+        if (event.key === "Tab") return; 
+    
         clearTimeout(typingTimeout);
         typingTimeout = setTimeout(() => {
             sendTypingStatus(false, receiver);
             isTyping = false;
         }, 1000);
     });
+    
 
     function resetTimingTypingStatus() {
         sendTypingStatus(false, receiver);
