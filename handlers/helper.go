@@ -19,7 +19,7 @@ func OverWriteCookieValue(w http.ResponseWriter, r *http.Request, sid uuid.UUID)
 		Path:     "/",
 		MaxAge:   3600,
 		HttpOnly: true,
-		Secure:   true,
+		Secure:   false,
 		SameSite: http.SameSiteLaxMode,
 	}
 	http.SetCookie(w, &cookie)

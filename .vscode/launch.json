@@ -10,8 +10,6 @@
             "request": "launch",
             "mode": "auto",
             "program": "${workspaceFolder}/main.go",
-            "cwd": "${workspaceFolder}",
-            "dlvFlags": ["--check-go-version=false"] 
-        }
+            "cwd": "${workspaceFolder}"        }
     ]
 }
