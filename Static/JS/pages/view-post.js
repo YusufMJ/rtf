@@ -13,9 +13,6 @@ async function viewContent(postId) {
     }
     
 
-    // we will use targetPost.id to send a request for category, we will add a function similar to fetchPosts but its FetchPostCategoryById
-
-
     mainElement.innerHTML = '';
 
     const contentArea = document.createElement('div');
@@ -159,6 +156,7 @@ async function viewContent(postId) {
 
     contentArea.appendChild(commentsSection);
     mainElement.appendChild(contentArea);
+    updateHoverEffect();
 }
 
 function createAndAppendComment(element, destination) {
