@@ -39,6 +39,7 @@ function loginSubmit(event){
           showHeader(true)
           navigateTo('/')
           document.getElementById("error_field_lg").innerText = ""
+          document.getElementById('chatListContainer').classList.remove('hidden');
           initializeWebSocket();
           
         }else{

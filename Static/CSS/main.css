@@ -641,17 +641,23 @@ body {
     border-radius: 15px;
     overflow-x: hidden;
     overflow-wrap: anywhere;
+
+}
+
+.hidden{
+    display: none;
 }
 
 .chat-messages {
     /* background-color: rgba(255, 255, 255, 0.212);  */
     color: black;
     border-radius: 10px; 
-    max-height: 280px;
+    height: 280px;
     overflow: scroll;
     padding: 0px 20px;
     display: flex;
     flex-direction: column;
+    overflow-x: hidden;
 }
 .chat-message {
     margin-bottom: 10px;
@@ -777,3 +783,30 @@ textarea {
     }
 }
 
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1f1435;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #FF69B4; 
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #f54690;
+}
+::-webkit-scrollbar-thumb:active {
+    background: #d73a7a; 
+}
+
+
+* {
+    scrollbar-color: #FF69B4 #1f1435;
+    scrollbar-width: thin;
+}

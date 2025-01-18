@@ -11,7 +11,7 @@ async function logout() {
             showHeader(false);
             navigateTo('/signin');
             UpdateClickListeners();
-            updateOnlineUsersList()
+            document.getElementById('chatListContainer').classList.add('hidden');
         } else {
             console.error('Logout failed');
         }
