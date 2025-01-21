@@ -7,6 +7,7 @@ async function checkAuthorization(route) {
             showHeader(false);
             navigateTo('/signin');
             UpdateClickListeners();
+            document.getElementById('chatListContainer').classList.add('hidden');
             return
         } else if (response.ok) {
             const posts = await response.json();

@@ -56,6 +56,7 @@ function viewChat(usernameToBeChattedWith) {
         <input type="text" id="chatMessage" placeholder="Type a message..." class="chat-input">
         <button type="submit" class="chat-button">Send</button>
     </div>
+    <div class="chat-typing-indicator" id="typing-indicator"></div>
 `;
 
 

@@ -14,10 +14,12 @@ function registerSubmit(event){
           document.getElementById("error_field").innerText = data.error_message
           return
         }
-        document.getElementById("error_field").innerText = "registered!";
+        // document.getElementById("error_field").innerText = "registered!";
         // alert("registred!")
-        form.reset();
-        console.log(data);
+        navigateTo('/signin');
+        UpdateClickListeners();
+        // form.reset();
+        // console.log(data);
       })
       .catch(error => {
         console.error('Error:', error);

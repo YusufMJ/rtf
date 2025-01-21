@@ -49,6 +49,22 @@ function initializeWebSocket() {
                         typingUser.classList.remove('typing-indicator');
                     }
                 }
+                const chatMessagesTypingDiv = document.getElementById('typing-indicator'); 
+                if (chatMessagesTypingDiv && (window.location.pathname === '/chat/' + msg.sender)) { 
+                    if (msg['is-typing']) {
+                        typingDiv(chatMessagesTypingDiv, msg.sender);
+                    } else {
+                        removeTypingDiv(chatMessagesTypingDiv);
+                    }
+                } else {
+                    if (msg.sender != window.location.pathname.split('/').pop()) {
+                        console.log('we are outside typing so we dont care');
+                        return;
+                    }
+                    console.error('chatMessagesTypingDiv not found'); 
+                }
+
+                console.log(chatMessagesTypingDiv && (window.location.pathname === '/chat/' + msg.receiver));
                 return;
             }
 
@@ -128,4 +144,16 @@ function createUserElement(username) {
 
 function urlContainsKeyword(keyword) {
     return window.location.href.includes(keyword);
+}
+
+function typingDiv(div, sender){
+    div.innerText = sender + " is typing";
+    div.classList.add('typing-dots');
+    div.classList.add('typing-indicator');
+}
+
+function removeTypingDiv(div){
+    div.innerText = "";
+    div.classList.remove('typing-dots');
+    div.classList.remove('typing-indicator');
 }

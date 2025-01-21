@@ -174,7 +174,7 @@ function createAndAppendComment(element, destination) {
     const createdDate = new Date(element.created_at);
     const options = { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' };
     comment.title = 'Commented on ' + createdDate.toLocaleString('en-US', options);
-    destination.appendChild(comment);
+    destination.insertBefore(comment, destination.firstChild);
 }
 
 

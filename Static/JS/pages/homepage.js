@@ -106,6 +106,6 @@ function createAndAppendPost(post, destination) {
     postElement.appendChild(titleElement);
     postElement.appendChild(contentElement);
     postElement.appendChild(viewElement);
-
-    destination.appendChild(postElement);
+    
+    destination.insertBefore(postElement, destination.firstChild);
 }
